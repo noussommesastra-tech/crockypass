@@ -1,0 +1,63 @@
+{
+  "name": "crockypass",
+  "version": "1.0.1",
+  "description": "CrockyPass - a simple, local, encrypted password manager",
+  "main": "src/main/main.js",
+  "author": "CrockyPass",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node scripts/test-crypto.js",
+    "smoke": "electron scripts/smoke.js",
+    "icon": "electron scripts/make-icon.js",
+    "dist": "electron-builder --win nsis --x64",
+    "dist:update": "electron-builder --win nsis --x64 --prepackaged dist/win-unpacked -c.nsis.include=build/updater.nsh -c.nsis.artifactName=CrockyPass-Update-${version}.${ext}",
+    "icon:file": "electron scripts/make-file-icon.js"
+  },
+  "build": {
+    "appId": "com.crockypass.app",
+    "productName": "CrockyPass",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CrockyPass",
+      "runAfterFinish": true,
+      "artifactName": "CrockyPass-Setup-${version}.${ext}"
+    },
+    "fileAssociations": [
+      {
+        "ext": "crocky",
+        "name": "CrockyPass File",
+        "description": "CrockyPass file",
+        "icon": "crocky.ico",
+        "role": "Editor"
+      }
+    ]
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

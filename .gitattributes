@@ -1,0 +1,10 @@
+# Keep text files with LF line endings on every machine (Windows included).
+* text=auto eol=lf
+
+# Binary files: never touch their bytes.
+*.png    binary
+*.webp   binary
+*.ico    binary
+*.pdf    binary
+*.exe    binary
+*.crocky binary

@@ -1,0 +1,19 @@
+# Dependencies (reinstall with `npm ci`)
+node_modules/
+
+# Build output (regenerate with `npm run dist`)
+dist/
+
+# Ready-made installers: build artifacts, published as release files rather than kept in git
+instalador/
+*.exe
+
+# Logs and OS clutter
+npm-debug.log*
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local-only Claude Code settings
+.claude/settings.local.json
