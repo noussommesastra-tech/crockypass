@@ -4,7 +4,7 @@
   "description": "CrockyPass - a simple, local, encrypted password manager",
   "main": "src/main/main.js",
   "author": "CrockyPass",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "start": "electron .",
