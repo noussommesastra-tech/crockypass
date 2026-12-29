@@ -6,7 +6,7 @@
 ; and are never modified or removed by the installer.
 
 !define /ifndef CROCKY_DATA "$APPDATA\crockypass"
-!define /ifndef CROCKY_BACKUP "backup-before-1.0.1"
+!define /ifndef CROCKY_BACKUP "backup-before-1.1.0"
 
 !macro crockyBackupVaults
   ${If} ${FileExists} "${CROCKY_DATA}\vaults\*.crocky"

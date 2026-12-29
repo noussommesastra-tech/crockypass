@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
+  <title>Crockstar</title>
+  <link rel="stylesheet" href="assistant.css">
+</head>
+<body class="anchor-tl is-closed">
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="11" height="11" rx="2.500"/><path d="M15.500 8.500V7A2.500 2.500 0 0 0 13 4.500H7A2.500 2.500 0 0 0 4.500 7v6A2.500 2.500 0 0 0 7 15.500h1.500"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-del" viewBox="0 0 24 24"><path d="M9 6h9.500A2.500 2.500 0 0 1 21 8.500v7a2.500 2.500 0 0 1-2.500 2.500H9l-5.500-6L9 6Z"/><path d="m12 10 4 4M16 10l-4 4"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.200"/><path d="M11.200 12.200 20 3.500M16.500 7l3 3M14 9.500l2 2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  </svg>
+
+  <button type="button" id="face" class="face" aria-label="Crockstar Assistant" title="Crockstar">
+    <img src="assets/crockstar.webp" alt="" draggable="false">
+  </button>
+
+  <section id="panel" class="panel" hidden>
+    <!-- Instant PIN -->
+    <div id="view-pin" class="view" hidden>
+      <header class="head">
+        <strong>Instant PIN</strong>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+      </header>
+      <p id="pin-hint" class="pin-hint">Type your 4 digits</p>
+      <div id="pin-dots" class="pin-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div id="keypad" class="keypad">
+        <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+        <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+        <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+        <span></span><button type="button" data-key="0">0</button><button type="button" data-key="back" class="key-quiet" aria-label="Delete"><svg><use href="#i-del"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Too many wrong PINs -->
+    <div id="view-blocked" class="view view-msg" hidden>
+      <header class="head">
+        <strong>Crockstar is locked</strong>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+      </header>
+      <p>Too many wrong PINs. Sign in to CrockyPass with your master password to use Crockstar again.</p>
+      <button type="button" id="open-main" class="btn">Open CrockyPass</button>
+    </div>
+
+    <!-- Search -->
+    <div id="view-open" class="view" hidden>
+      <header class="head">
+        <label class="search">
+          <svg><use href="#i-search"/></svg>
+          <input id="q" type="text" maxlength="200" spellcheck="false" autocomplete="off" placeholder="Search a name or email">
+        </label>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+      </header>
+      <div class="chips">
+        <button type="button" id="chip-all" class="chip is-on">All Keepers</button>
+        <button type="button" id="chip-groups" class="chip">Show groups</button>
+        <span id="crumb" class="crumb" hidden></span>
+      </div>
+      <div id="list" class="list"></div>
+      <p id="status" class="status"></p>
+    </div>
+  </section>
+
+  <script src="assistant.js"></script>
+</body>
+</html>

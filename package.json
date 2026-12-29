@@ -1,6 +1,6 @@
 {
   "name": "crockypass",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "CrockyPass - a simple, local, encrypted password manager",
   "main": "src/main/main.js",
   "author": "CrockyPass",

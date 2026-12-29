@@ -7,7 +7,12 @@ contextBridge.exposeInMainWorld('crocky', {
   login: (username, password) => ipcRenderer.invoke('auth:login', { username, password }),
   lock: () => ipcRenderer.invoke('auth:lock'),
   save: (data) => ipcRenderer.invoke('vault:save', data),
-  exportShareFile: (password, data) => ipcRenderer.invoke('share:export', { password, data }),
+  setPin: (pin) => ipcRenderer.invoke('pin:set', pin),
+  clearPin: () => ipcRenderer.invoke('pin:clear'),
+  quit: () => ipcRenderer.invoke('app:quit'),
+  autoStart: () => ipcRenderer.invoke('app:autoStart'),
+  setAutoStart: (on) => ipcRenderer.invoke('app:setAutoStart', on === true),
+  exportShareFile: (password, data, name) => ipcRenderer.invoke('share:export', { password, data, name }),
   pickShareFile: () => ipcRenderer.invoke('share:pick'),
   clearShareFile: () => ipcRenderer.invoke('share:clear'),
   loadShareFile: () => ipcRenderer.invoke('share:load'),
@@ -18,6 +23,6 @@ contextBridge.exposeInMainWorld('crocky', {
   },
   copy: (text) => ipcRenderer.invoke('clipboard:copy', text),
   onLocked: (fn) => {
-    ipcRenderer.on('vault:locked', () => fn());
+    ipcRenderer.on('vault:locked', (_e, reason) => fn(reason));
   },
 });

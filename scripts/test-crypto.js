@@ -9,7 +9,7 @@ const path = require('path');
 const zlib = require('zlib');
 const aead = require('../src/main/chacha20poly1305');
 const { Blowfish } = require('../src/main/blowfish');
-const { Vault, createShareFile, readShareFile, vaultFileName } = require('../src/main/vault');
+const { Vault, createShareFile, readShareFile, vaultFileName, sanitize, makePin, checkPin } = require('../src/main/vault');
 
 const hex = (s) => Buffer.from(s.replace(/\s+/g, ''), 'hex');
 console.log('runtime: ' + (process.versions.electron ? 'Electron ' + process.versions.electron : 'Node ' + process.versions.node));
@@ -198,6 +198,44 @@ function legacyVaultFile(username, password, data) {
     assert.strictEqual(second.keepers.length, 2);
     assert.strictEqual(fs.readdirSync(dir).filter((f) => f.endsWith('.crocky')).length, 3);
     console.log('ok  .crocky share file copies the data into a new, separate account; damaged files are rejected');
+
+    // 10. Eggers, settings and the Instant PIN
+    const grouped = sanitize({
+      keepers: [
+        { id: 'k1', name: 'In', password: 'p1', egger: 'e1' },
+        { id: 'k2', name: 'Lost', password: 'p2', egger: 'nope' },
+        { id: 'k3', name: 'Loose', password: 'p3' },
+      ],
+      eggers: [{ id: 'e1', name: 'Facebook users', color: '#8EC9F7', logo: 'javascript:alert(1)' }, { id: 'bad id!', name: 'Broken' }, 'junk'],
+      settings: { autoLock: false, lockMinutes: 999, assistant: true },
+    });
+    assert.deepStrictEqual(grouped.eggers.map((g) => [g.id, g.name, g.color, g.logo]), [['e1', 'Facebook users', '#8ec9f7', '']]);
+    assert.deepStrictEqual(grouped.keepers.map((k) => k.egger), ['e1', '', ''], 'a Keeper can only point at an Egger that exists');
+    assert.deepStrictEqual(grouped.settings, { autoLock: false, lockMinutes: 40, lockOnSystemLock: true, assistant: false, pin: null }, 'Crockstar cannot be on without a PIN');
+    assert.deepStrictEqual(sanitize({ keepers: [] }).settings, { autoLock: true, lockMinutes: 10, lockOnSystemLock: true, assistant: false, pin: null }, 'auto-lock is on by default');
+    assert.deepStrictEqual(sanitize({}).eggers, [], 'a vault from before Eggers opens with none');
+
+    const pin = await makePin('4827');
+    assert.ok(!JSON.stringify(pin).includes('4827'));
+    assert.strictEqual(await checkPin('4827', pin), true);
+    assert.strictEqual(await checkPin('4828', pin), false);
+    assert.strictEqual(await checkPin('48270', pin), false);
+    assert.strictEqual(await checkPin('4827', null), false);
+    await assert.rejects(makePin('12a4'), { code: 'INPUT' });
+    assert.notDeepStrictEqual(await makePin('4827'), pin, 'every PIN hash has its own salt');
+
+    const v3 = new Vault(dir);
+    await v3.register('egg-user', 'a pass for the eggs', { ...grouped, settings: { ...grouped.settings, assistant: true, pin } });
+    const reread = v3.read();
+    assert.deepStrictEqual(reread.settings.pin, pin);
+    assert.strictEqual(reread.settings.assistant, true);
+    assert.strictEqual(reread.keepers[0].egger, 'e1');
+    v3.lock();
+    assert.throws(() => v3.read(), { code: 'LOCKED' });
+    const eggShare = readShareFile(createShareFile(reread));
+    assert.strictEqual('settings' in eggShare, false, 'a share file never carries settings or the PIN');
+    assert.deepStrictEqual([eggShare.eggers.length, eggShare.keepers[0].egger], [1, 'e1']);
+    console.log('ok  Eggers and settings are validated; the Instant PIN is a salted hash that never leaves the vault');
 
     console.log('\nALL TESTS PASSED');
   } finally {

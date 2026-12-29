@@ -1,7 +1,7 @@
 // End-to-end smoke test: drives the real app window against a throwaway data folder.
 //   npx electron scripts/smoke.js [outDir]
 'use strict';
-const { app, BrowserWindow, dialog } = require('electron');
+const { app, BrowserWindow, dialog, clipboard } = require('electron');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -238,6 +238,279 @@ app.whenReady().then(async () => {
     await click('#auth-submit');
     await waitFor('view-app');
     check('an account created without a file starts empty', (await count()) === 0 && (await visible('empty')));
+
+    // ================= Eggers, drag and drop, settings and Crockstar (third account) =================
+    const { readShareFile } = require('../src/main/vault');
+    const eggs = () => js(`return document.querySelectorAll('.egg').length;`);
+    const rect = (sel, target = wc) =>
+      target.executeJavaScript(`(() => { const r = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; })()`, true);
+    const mouse = (target, type, x, y) => target.sendInputEvent({ type, x: Math.round(x), y: Math.round(y), button: 'left', clickCount: 1 });
+    const dragTo = async (from, to, shiftX = 0) => {
+      const a = await rect(from);
+      const b = await rect(to);
+      mouse(wc, 'mouseMove', a.x, a.y);
+      mouse(wc, 'mouseDown', a.x, a.y);
+      for (let i = 1; i <= 8; i++) {
+        mouse(wc, 'mouseMove', a.x + ((b.x + shiftX - a.x) * i) / 8, a.y + ((b.y - a.y) * i) / 8);
+        await sleep(30);
+      }
+      mouse(wc, 'mouseUp', b.x + shiftX, b.y);
+      await sleep(400);
+    };
+    const hold = async (sel, ms) => {
+      const a = await rect(sel);
+      mouse(wc, 'mouseMove', a.x, a.y);
+      mouse(wc, 'mouseDown', a.x, a.y);
+      await sleep(ms);
+      mouse(wc, 'mouseUp', a.x, a.y);
+      await sleep(300);
+    };
+    const rightClick = (sel) =>
+      js(`const e = document.querySelector(${JSON.stringify(sel)}); const r = e.getBoundingClientRect(); e.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: r.left + 20, clientY: r.top + 20 }));`);
+    const names = (sel) => js(`return Array.from(document.querySelectorAll(${JSON.stringify(sel)}), (e) => e.textContent);`);
+
+    await addKeeper({ name: 'Facebook Ana', username: 'ana@example.com', password: 'fb-ana-pass-1', logoSvg: tile('#1877f2', '#fff', 'f') });
+    await addKeeper({ name: 'Facebook Luis', username: 'luis@example.com', password: 'fb-luis-pass-2' });
+    await addKeeper({ name: 'Bank admin4', username: 'admin4@example.com', password: 'bank-admin4-pass' });
+    await addKeeper({ name: 'Bank cashier', username: 'cashier@example.com', password: 'bank-cashier-pass' });
+    check('four loose Keepers, no Eggers section yet', (await count()) === 4 && !(await visible('sec-eggers')));
+
+    // ---- the + button offers Keeper or Group
+    await click('#fab');
+    check('the + button opens a menu with Keeper and Group', (await visible('fab-menu')) && (await names('.fab-item strong')).join() === 'Keeper,Group');
+    await shot('20-plus-menu');
+    await click('#fab-group');
+    check('Group opens the New Egger dialog', await waitFor('group-modal'));
+    await set('group-name', 'Facebook users');
+    await click('#group-colors .swatch:nth-child(3)');
+    await js(`const boxes = document.querySelectorAll('#group-pick input'); boxes[0].click(); boxes[1].click();`);
+    await shot('21-new-egger');
+    await js(`document.getElementById('group-form').requestSubmit();`);
+    for (let i = 0; i < 100 && (await eggs()) !== 1; i++) await sleep(50);
+    check('an Egger is created with the chosen Keepers', (await eggs()) === 1 && (await count()) === 2 && (await text('.egg-count')) === '2' && (await text('#keeper-count')).includes('4 Keepers · 1 Egger'));
+    check('the Egger shows its color', await js(`return !!document.querySelector('.egg .egg-tint');`));
+
+    // ---- drag a Keeper onto another Keeper: a new Egger, named right away
+    await dragTo('.card[data-keeper]:nth-of-type(1)', '.card[data-keeper]:nth-of-type(2)');
+    check('dropping a Keeper on a Keeper makes an Egger and asks for its name', (await waitFor('group-modal')) && (await text('#group-title')) === 'Name your new Egger' && (await eggs()) === 2);
+    await set('group-name', 'Bank');
+    await js(`document.getElementById('group-form').requestSubmit();`);
+    await waitFor('group-modal', false);
+    check('with every Keeper inside an Egger only the Eggers section shows', (await count()) === 0 && !(await visible('sec-keepers')) && (await names('.egg-name')).join() === 'Facebook users,Bank');
+    await shot('22-eggers-only');
+
+    // ---- open an Egger: frosted popup with its Keepers
+    await click('.egg:nth-child(2)');
+    check('clicking an Egger opens its Keepers', (await waitFor('egger-modal')) && (await text('#egger-name')) === 'Bank' && (await names('.erow strong')).join() === 'Bank admin4,Bank cashier');
+    check('the opened egg is cracked on the shelf', await js(`return document.querySelector('.egg:nth-child(2) .egg-art').classList.contains('egg-art-broken');`));
+    await shot('23-egger-open');
+    await js(`
+      const dt = new DataTransfer();
+      dt.items.add(new File([${JSON.stringify(tile('#0c2f1a', '#7fffb6', 'B'))}], 'bank.svg', { type: 'image/svg+xml' }));
+      const input = document.getElementById('egger-logo-file');
+      document.getElementById('egger-logo').click();
+      input.files = dt.files;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    `);
+    for (let i = 0; i < 100 && !(await js(`return !!document.querySelector('.egg:nth-child(2) .egg-logo img');`)); i++) await sleep(50);
+    check('an image added to the Egger shows as a small badge on the egg', await js(`return !!document.querySelector('.egg:nth-child(2) .egg-logo img');`));
+    await click('.erow:nth-child(2) .icon-btn[title="Take out of this Egger"]');
+    for (let i = 0; i < 100 && (await count()) !== 1; i++) await sleep(50);
+    check('a Keeper can be taken out of an Egger', (await count()) === 1 && (await names('.erow strong')).join() === 'Bank admin4');
+    await click('#egger-modal [data-close-modal]');
+    await waitFor('egger-modal', false);
+    await shot('24-eggers-and-keepers');
+
+    // ---- drag a loose Keeper onto an Egger
+    await dragTo('.card[data-keeper]', '.egg:nth-child(1)');
+    check('dropping a Keeper on an Egger puts it inside', (await count()) === 0 && (await names('.egg-count')).join() === '3,1');
+
+    // ---- press and hold: Break it like The Beatles?
+    await hold('.egg:nth-child(1)', 900);
+    check('holding an Egger asks to break it', (await waitFor('break-modal')) && (await text('#break-title')) === 'Break it like The Beatles?' && (await names('#break-modal .btn')).join() === 'Nah!,Yes Sir!');
+    await shot('25-break-it');
+    await click('#break-no');
+    await sleep(200);
+    check('Nah! leaves the Egger alone', !(await visible('break-modal')) && !(await visible('egger-modal')) && (await eggs()) === 2);
+    await hold('.egg:nth-child(1)', 900);
+    await waitFor('break-modal');
+    await click('#break-yes');
+    for (let i = 0; i < 100 && (await eggs()) !== 1; i++) await sleep(50);
+    check('Yes Sir! breaks the Egger and its Keepers go back to My Keepers', (await eggs()) === 1 && (await count()) === 3);
+    wc.sendInputEvent({ type: 'keyDown', keyCode: 'Z', modifiers: ['control'] });
+    wc.sendInputEvent({ type: 'keyUp', keyCode: 'Z', modifiers: ['control'] });
+    for (let i = 0; i < 100 && (await eggs()) !== 2; i++) await sleep(50);
+    check('Ctrl+Z puts the broken Egger back together', (await eggs()) === 2 && (await count()) === 0 && (await names('.egg-count')).join() === '3,1', await text('#toast'));
+    await click('.egg:nth-child(1)');
+    await sleep(250);
+    check('a short click still just opens the Egger', (await visible('egger-modal')) && !(await visible('break-modal')));
+    await click('#egger-modal [data-close-modal]');
+
+    // ---- right-click: rename, color, crocky
+    await rightClick('.egg:nth-child(2)');
+    check('right-click on an Egger offers rename, color and more', (await visible('ctx')) && (await names('.ctx-item span')).join() === 'Open,Rename,Change image,Remove image,Create Crocky,Break it');
+    await shot('26-egger-menu');
+    await click('#ctx .swatch:nth-child(5)');
+    for (let i = 0; i < 60 && !(await js(`return !!document.querySelector('.egg:nth-child(2) .egg-tint');`)); i++) await sleep(50);
+    check('the color changes from the right-click menu', await js(`return !!document.querySelector('.egg:nth-child(2) .egg-tint');`));
+    await rightClick('.egg:nth-child(2)');
+    await click('#ctx .ctx-item:nth-of-type(2)');
+    await waitFor('group-modal');
+    await set('group-name', 'Bank users');
+    await js(`document.getElementById('group-form').requestSubmit();`);
+    for (let i = 0; i < 60 && (await names('.egg-name'))[1] !== 'Bank users'; i++) await sleep(50);
+    check('an Egger can be renamed', (await names('.egg-name')).join() === 'Facebook users,Bank users');
+
+    // ---- a Crocky of one Egger carries only that Egger, and never the settings
+    const eggFile = path.join(out, 'Facebook users.crocky');
+    fs.rmSync(eggFile, { force: true });
+    nextSavePath = eggFile;
+    await rightClick('.egg:nth-child(1)');
+    await js(`Array.from(document.querySelectorAll('.ctx-item')).find((b) => b.textContent === 'Create Crocky').click();`);
+    await waitFor('share-modal');
+    check('an Egger can be shared on its own', (await text('#share-title')) === 'Create a Crocky file' && (await text('#share-what')).includes('"Facebook users" and its 3 Keepers'));
+    await set('share-password', 'Yet-Another-Pass-77');
+    await js(`document.getElementById('share-step-1').requestSubmit();`);
+    await waitFor('share-step-2');
+    await click('#share-done');
+    const eggShare = readShareFile(fs.readFileSync(eggFile));
+    check('the Egger file holds that Egger and its Keepers only', eggShare.eggers.length === 1 && eggShare.eggers[0].name === 'Facebook users' && eggShare.keepers.length === 3 && eggShare.keepers.every((k) => k.egger === eggShare.eggers[0].id) && !('settings' in eggShare));
+    check('the header button is now Create Backup', (await text('#btn-share')) === 'Create Backup' && (await text('#btn-load')) === 'Load Crocky');
+
+    // ---- settings: auto-lock, Instant PIN, Crockstar
+    await click('#btn-settings');
+    check('clicking CrockyPass in the corner opens Settings', await waitFor('settings-modal'));
+    check('auto-lock is on by default, 10 minutes', await js(`return document.getElementById('set-autolock').checked && document.getElementById('set-minutes').value === '10' && document.getElementById('set-minutes').max === '40';`));
+    await js(`const r = document.getElementById('set-minutes'); r.value = '40'; r.dispatchEvent(new Event('input', { bubbles: true })); r.dispatchEvent(new Event('change', { bubbles: true }));`);
+    await sleep(250);
+    check('the time can be raised up to 40 minutes', (await text('#set-lock-hint')) === 'Locks after 40 minutes without activity');
+    await click('#set-autolock');
+    await sleep(250);
+    check('auto-lock can be switched off', (await text('#set-lock-hint')) === 'CrockyPass stays open until you lock it');
+    const crockstar = () => BrowserWindow.getAllWindows().find((w) => w !== win && !w.isDestroyed());
+    await click('#set-assistant');
+    await sleep(250);
+    check('Crockstar asks for an Instant PIN first', !(await js(`return document.getElementById('set-assistant').checked;`)) && !crockstar());
+    await set('pin-input', '48a27');
+    check('the PIN field takes digits only', (await js(`return document.getElementById('pin-input').value;`)) === '4827');
+    await js(`document.getElementById('pin-form').requestSubmit();`);
+    for (let i = 0; i < 100 && !crockstar(); i++) await sleep(50);
+    check('setting the PIN turns Crockstar on: a floating window appears', !!crockstar() && (await js(`return document.getElementById('set-assistant').checked;`)));
+    await shot('27-settings');
+    await click('#settings-modal .btn-primary');
+    const pinVault = fs.readdirSync(vaultDir).filter((f) => f.endsWith('.crocky')).map((f) => fs.readFileSync(path.join(vaultDir, f)));
+    check('the PIN is not readable anywhere on disk', !pinVault.some((b) => b.includes(Buffer.from('4827'))) && !fs.readFileSync(path.join(dataDir, 'prefs.json'), 'utf8').includes('4827'));
+
+    // ---- Crockstar: the floating croc
+    const aw = crockstar();
+    const awc = aw.webContents;
+    if (awc.isLoading()) await new Promise((r) => awc.once('did-finish-load', r));
+    awc.on('console-message', (e) => {
+      if (e.level === 'error' || e.level === 'warning') check('no Crockstar errors', false, e.message);
+    });
+    await sleep(500);
+    const ajs = (code) => awc.executeJavaScript(`(async () => { ${code} })()`, true);
+    const ashot = async (name) => {
+      await sleep(500);
+      fs.writeFileSync(path.join(out, name + '.png'), (await awc.capturePage()).toPNG());
+    };
+    const faceClick = async () => {
+      const f = await rect('#face', awc);
+      mouse(awc, 'mouseDown', f.x, f.y);
+      mouse(awc, 'mouseUp', f.x, f.y);
+      await sleep(450);
+    };
+    const typePin = async (digits) => {
+      for (const d of digits) await ajs(`document.querySelector('[data-key="${d}"]').click();`);
+      for (let i = 0; i < 100 && (await ajs(`return document.getElementById('pin-dots').classList.contains('is-busy');`)); i++) await sleep(50);
+      await sleep(150);
+    };
+    const avisible = (id) => ajs(`return !document.getElementById(${JSON.stringify(id)}).hidden;`);
+    const small = aw.getBounds();
+    check('Crockstar is a small always-on-top window', aw.isAlwaysOnTop() && small.width === 84 && small.height === 84 && aw.isVisible());
+    await ashot('28-crockstar-face');
+    await faceClick();
+    check('a click on the croc opens the PIN pad', aw.getBounds().height > 400 && (await avisible('view-pin')));
+    await ashot('29-crockstar-pin');
+    check('nothing is listed before the PIN', (await ajs(`const r = await window.crockstar.list('', ''); return r.ok;`)) === false);
+    await typePin('1111');
+    check('a wrong PIN is rejected', (await avisible('view-pin')) && (await ajs(`return document.getElementById('pin-hint').textContent;`)).includes('Wrong PIN. 4 tries left'));
+    await typePin('4827');
+    check('the right PIN opens the search', await avisible('view-open'));
+    for (let i = 0; i < 60 && (await ajs(`return document.querySelectorAll('#list .row').length;`)) !== 4; i++) await sleep(50);
+    check('every Keeper is listed, without passwords', (await ajs(`return document.querySelectorAll('#list .row').length;`)) === 4 && !(await ajs(`return document.getElementById('list').textContent;`)).includes('pass'));
+    await ashot('30-crockstar-list');
+    await ajs(`const q = document.getElementById('q'); q.value = 'admin4'; q.dispatchEvent(new Event('input', { bubbles: true }));`);
+    for (let i = 0; i < 60 && (await ajs(`return document.querySelectorAll('#list .row').length;`)) !== 1; i++) await sleep(50);
+    check('typing part of an email narrows the list', (await ajs(`return Array.from(document.querySelectorAll('#list .row strong'), (e) => e.textContent).join();`)) === 'Bank admin4');
+    await ajs(`document.querySelector('#list .row-main').click();`);
+    for (let i = 0; i < 60 && !(await ajs(`return !!document.querySelector('.secret');`)); i++) await sleep(50);
+    check('clicking the match shows the password in clear text', (await ajs(`return Array.from(document.querySelectorAll('.secret-line span'), (e) => e.textContent).join('|');`)) === 'admin4@example.com|bank-admin4-pass');
+    await ashot('31-crockstar-password');
+    await ajs(`document.querySelectorAll('.secret-line .icon-btn')[1].click();`);
+    let copied = '';
+    for (let i = 0; i < 60 && !copied.includes('copied'); i++) {
+      copied = await ajs(`return document.getElementById('status').textContent;`);
+      await sleep(50);
+    }
+    check('the password is copied from Crockstar', copied.includes('Password copied') && (await clipboard.readText()) === 'bank-admin4-pass', copied);
+    await clipboard.clear();
+    await ajs(`document.getElementById('chip-groups').click();`);
+    for (let i = 0; i < 60 && (await ajs(`return document.querySelectorAll('#list .egg-row').length;`)) !== 2; i++) await sleep(50);
+    check('Show groups lists the Eggers', (await ajs(`return Array.from(document.querySelectorAll('#list .egg-row strong'), (e) => e.textContent).join();`)) === 'Facebook users,Bank users');
+    await ashot('32-crockstar-groups');
+    await ajs(`document.querySelector('#list .egg-row .row-main').click();`);
+    for (let i = 0; i < 60 && (await ajs(`return document.querySelectorAll('#list .row:not(.egg-row)').length;`)) !== 3; i++) await sleep(50);
+    check('a group opens to its own Keepers', (await ajs(`return document.querySelectorAll('#list .row:not(.egg-row)').length;`)) === 3);
+    await faceClick();
+    check('closing the panel shrinks back to the croc and forgets everything', aw.getBounds().height === 84 && (await ajs(`return document.getElementById('list').children.length;`)) === 0 && (await ajs(`const r = await window.crockstar.reveal('x'); return r.code;`)) === 'LOCKED');
+    const back = aw.getBounds();
+    check('the croc stays exactly where it was', back.x === small.x && back.y === small.y);
+
+    await ajs(`await window.crockstar.drag(true);`);
+    await sleep(120);
+    await ajs(`await window.crockstar.drag(false);`);
+    const savedPrefs = JSON.parse(fs.readFileSync(path.join(dataDir, 'prefs.json'), 'utf8'));
+    check('where the croc was dropped is remembered', savedPrefs.assistant === true && savedPrefs.pos && Number.isFinite(savedPrefs.pos.x) && aw.getBounds().width === 84);
+
+    // ---- the main window locked: Crockstar still opens with the PIN
+    await click('#btn-lock');
+    check('locking the main window still asks for the master password', await waitFor('view-auth'));
+    await faceClick();
+    await typePin('4827');
+    for (let i = 0; i < 60 && (await ajs(`return document.querySelectorAll('#list .row').length;`)) !== 4; i++) await sleep(50);
+    check('Crockstar opens with the PIN while the main window is locked', (await avisible('view-open')) && (await ajs(`return document.querySelectorAll('#list .row').length;`)) === 4);
+    await faceClick();
+
+    // ---- five wrong PINs block Crockstar until the master password is used
+    await faceClick();
+    for (let i = 0; i < 5; i++) await typePin('0000');
+    check('five wrong PINs block Crockstar', (await avisible('view-blocked')) && (await ajs(`const r = await window.crockstar.unlock('4827'); return r.code;`)) === 'BLOCKED');
+    await ashot('33-crockstar-blocked');
+    await faceClick();
+    await set('auth-username', 'third person');
+    await set('auth-password', 'Yet-Another-Pass-77');
+    await click('#auth-submit');
+    check('signing in again works', await waitFor('view-app'));
+    check('settings survive lock and sign-in', (await js(`document.getElementById('btn-settings').click(); await new Promise((r) => setTimeout(r, 200)); return !document.getElementById('set-autolock').checked && document.getElementById('set-minutes').value === '40' && document.getElementById('set-assistant').checked;`)) === true);
+    await faceClick();
+    await typePin('4827');
+    check('the master password clears the PIN block', await avisible('view-open'));
+    await faceClick();
+
+    // ---- closing the window keeps CrockyPass in the tray while Crockstar is on
+    win.close();
+    await sleep(300);
+    check('with Crockstar on, closing the window hides it instead of quitting', !win.isDestroyed() && !win.isVisible() && !aw.isDestroyed());
+    app.emit('second-instance', {}, ['CrockyPass.exe'], '');
+    await sleep(300);
+    check('opening CrockyPass again brings the window back', win.isVisible());
+
+    // ---- switching Crockstar off removes the croc
+    await click('#set-assistant');
+    for (let i = 0; i < 100 && crockstar(); i++) await sleep(50);
+    check('switching Crockstar off removes the floating window', !crockstar());
+    await click('#settings-modal .btn-primary');
     await click('#btn-lock');
   } catch (e) {
     check('smoke test ran to the end', false, String(e && e.stack ? e.stack : e));

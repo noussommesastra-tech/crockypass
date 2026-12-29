@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrockyPass Brand Manual · Croc Star</title>
+<link rel="stylesheet" href="manual.css">
+<style>
+  @page { @bottom-left { content: "CrockyPass Brand Manual  ·  Brand 1.1 for CrockyPass 1.1.0  ·  Dr. Enrique Bancalari"; } }
+  @page :first { @bottom-left { content: none; } }
+
+  /* pillars */
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 8px; }
+  .pillar { position: relative; overflow: hidden; border-radius: 22px; padding: 18px 18px 16px; color: #073d1d; break-inside: avoid; }
+  .pillar:nth-child(1) { background: linear-gradient(160deg, #c9ffdf, #7fffb6); }
+  .pillar:nth-child(2) { background: linear-gradient(160deg, #f0fdf5, #e4fbee); border: 1.5px dashed rgba(23, 164, 85, 0.35); }
+  .pillar:nth-child(3) { background: linear-gradient(160deg, #0e7a3c, #0a5a2c); color: #e8fff1; }
+  .pillar .n { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; opacity: 0.75; }
+  .pillar h3 { margin: 2px 0 6px; font-size: 25px; letter-spacing: -0.8px; }
+  .pillar p { font-size: 14px; margin: 0; }
+  .pillar:nth-child(2) h3 { color: rgba(12, 47, 26, 0.55); }
+  .pillar-table td:first-child { width: 16%; }
+  .pillar-table td { font-size: 13.5px; padding: 8px 14px; }
+
+  /* name */
+  .wordmark { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.04em; color: var(--ink); }
+  .name-demo { display: grid; place-items: center; padding: 26px 20px; border-radius: 22px; background: var(--paper); border: 1px solid var(--line); margin: 16px 0; }
+  .name-demo .wordmark { font-size: 56px; line-height: 1; }
+  .name-anatomy { display: flex; justify-content: center; gap: 40px; margin-top: 10px; font-size: 13px; color: var(--ink-3); }
+  .name-anatomy b { color: var(--green-deep); }
+  .rule-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 20px; margin: 16px 0; }
+  .rule { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line-strong); font-size: 15px; break-inside: avoid; }
+  .rule .ok, .rule .no { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 800; }
+  .rule .ok { background: var(--green); }
+  .rule .no { background: var(--danger); }
+  .rule.bad { background: #fffafa; border-color: rgba(210, 65, 58, 0.25); }
+  .rule .sample { font-weight: 650; }
+
+  /* mascot */
+  .hero-croc { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 24px; align-items: center; margin: 16px 0; }
+  .hero-croc .stage { border-radius: 26px; padding: 26px; background: linear-gradient(158deg, #a8ffcd 0%, #7fffb6 34%, #4fe391 70%, #2fc873 100%); display: grid; place-items: center; }
+  .hero-croc .stage img { width: 88%; filter: drop-shadow(0 18px 22px rgba(7, 61, 29, 0.22)); }
+  .profile td:first-child { width: 34%; }
+  .profile td { padding: 7px 14px; font-size: 13.5px; }
+  .hatch, .scope, .hero-croc, .crops, .rule-list, .name-demo { break-inside: avoid; }
+  .onepose { display: grid; grid-template-columns: 170px 1fr; gap: 24px; align-items: center; padding: 20px 24px; border-radius: 24px; background: #0c2f1a; color: #e8fff1; margin: 22px 0; break-inside: avoid; }
+  .onepose img { width: 100%; background: radial-gradient(circle at 50% 45%, rgba(127, 255, 182, 0.35), rgba(127, 255, 182, 0) 70%); }
+  .onepose h3 { margin: 0 0 8px; color: #7fffb6; font-size: 26px; }
+  .onepose p { color: #cfeedd; }
+  .crops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0; }
+  .crop { border-radius: 20px; border: 1px solid var(--line-strong); overflow: hidden; break-inside: avoid; background: #fff; }
+  .crop .art { height: 150px; display: grid; place-items: center; background: var(--mint-softer); }
+  .crop .art img { max-height: 128px; max-width: 80%; }
+  .crop .cap { padding: 12px 14px; font-size: 13.5px; }
+  .crop .cap b { display: block; font-size: 14.5px; }
+
+  /* hatchling */
+  .hatch { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; align-items: center; margin: 16px 0; }
+  .hatch .stage { border-radius: 26px; background: #fdf8ee; border: 1px solid #efe3cc; display: grid; place-items: center; padding: 16px; }
+  .hatch .stage img { width: 88%; }
+  .hatch .note { margin: 12px 0 0; }
+  .hatch .note ul { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; }
+  .hatch .note li { margin: 2px 0; }
+  .scope { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+  .scope div { padding: 14px; border-radius: 16px; background: var(--mint-softer); border: 1px solid var(--line); font-size: 13.5px; break-inside: avoid; }
+  .scope b { display: block; font-size: 14.5px; margin-bottom: 2px; }
+
+  /* logo */
+  .logo-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .logo-stage > div { border-radius: 22px; padding: 30px 20px; display: grid; place-items: center; min-height: 200px; break-inside: avoid; position: relative; }
+  .logo-stage .lbl { position: absolute; left: 16px; top: 12px; font-size: 11.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; opacity: 0.6; }
+  .lk { display: inline-flex; align-items: center; gap: 16px; }
+  .lk img { width: 72px; height: 72px; border-radius: 0; }
+  .lk span { font-family: var(--font-display); font-size: 38px; font-weight: 700; letter-spacing: -0.04em; }
+  .bg-white { background: #fff; border: 1px solid var(--line-strong); }
+  .bg-paper { background: var(--paper); border: 1px solid var(--line); }
+  .bg-mint { background: #7fffb6; color: #073d1d; }
+  .bg-ink { background: #0c2f1a; color: #fff; }
+  .clear { position: relative; display: inline-block; padding: 22px; outline: 1.5px dashed rgba(210, 65, 58, 0.6); outline-offset: 0; background: repeating-linear-gradient(45deg, rgba(210, 65, 58, 0.06) 0 6px, transparent 6px 12px); }
+  .clear .inner { background: #fff; padding: 0; }
+  .sizes { display: flex; align-items: flex-end; gap: 30px; flex-wrap: wrap; padding: 22px; border-radius: 20px; border: 1px solid var(--line-strong); margin: 14px 0; }
+  .sizes figure { margin: 0; text-align: center; font-size: 12px; color: var(--ink-3); }
+  .sizes img { display: block; margin: 0 auto 8px; }
+
+  /* color */
+  .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 14px 0 22px; }
+  .swatches.four { grid-template-columns: repeat(4, 1fr); }
+  .sw { border-radius: 18px; overflow: hidden; border: 1px solid var(--line-strong); background: #fff; break-inside: avoid; }
+  .sw .chip { height: 96px; display: flex; align-items: flex-end; padding: 10px 12px; font-weight: 700; font-size: 12.5px; }
+  .sw .meta { padding: 10px 12px 12px; font-size: 12px; line-height: 1.45; color: var(--ink-2); }
+  .sw .meta b { display: block; font-size: 14px; color: var(--ink); }
+  .sw .meta code { font-size: 11.5px; padding: 0 4px; }
+  .grads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 22px; }
+  .grad { border-radius: 18px; overflow: hidden; border: 1px solid var(--line-strong); break-inside: avoid; }
+  .grad .chip { height: 110px; }
+  .grad .meta { padding: 10px 12px 12px; font-size: 12px; color: var(--ink-2); }
+  .grad .meta b { display: block; font-size: 14px; color: var(--ink); }
+  .ratio { display: flex; height: 54px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-strong); margin: 12px 0 6px; }
+  .ratio div { display: grid; place-items: center; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+  .contrast td:nth-child(3), .contrast td:nth-child(4) { white-space: nowrap; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .pill.aaa { background: #dff8e8; color: #0a5a2c; }
+  .pill.aa { background: #eef9d2; color: #4f6510; }
+  .pill.lg { background: #fff3d6; color: #7a5a12; }
+  .pill.no { background: var(--danger-soft); color: #a52a25; }
+  .sample-chip { display: inline-grid; place-items: center; width: 92px; height: 34px; border-radius: 9px; font-weight: 700; font-size: 13px; }
+
+  /* type */
+  .specimen { border-radius: 24px; padding: 30px 32px; background: var(--paper); border: 1px solid var(--line); margin: 16px 0; break-inside: avoid; }
+  .specimen .big { font-family: var(--font-display); font-size: 96px; line-height: 1; font-weight: 700; letter-spacing: -3px; }
+  .specimen .sub { margin-top: 22px; font-weight: 650; }
+  .specimen .glyphs { margin-top: 10px; font-size: 20px; letter-spacing: 0.5px; color: var(--ink-2); word-break: break-all; }
+  .weights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+  .weights div { padding: 12px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line); font-size: 24px; }
+  .weights small { display: block; font-size: 11.5px; color: var(--ink-3); font-weight: 600; letter-spacing: 0.4px; }
+  .scale td { vertical-align: middle; }
+  .scale td:first-child { width: 16%; }
+  .scale td:nth-child(2) { width: 30%; white-space: nowrap; font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); font-weight: 500; }
+
+  /* icons + ui */
+  .icons { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; margin: 16px 0; }
+  .icons div { display: grid; justify-items: center; gap: 6px; padding: 14px 4px 10px; border-radius: 14px; background: #fff; border: 1px solid var(--line); font-size: 11px; color: var(--ink-3); break-inside: avoid; }
+  .icons svg { width: 28px; height: 28px; stroke: var(--ink); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ui-board { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .ui-board > div { padding: 22px; border-radius: 22px; background: linear-gradient(180deg, #fcfffd, #f3fbf6); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; align-items: flex-start; break-inside: avoid; }
+  .ui-board h4 { margin: 0; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--green-deep); }
+  .b { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 12px; font-weight: 600; font-size: 14.5px; border: 1px solid transparent; }
+  .b-primary { color: #fff; background: linear-gradient(135deg, #22b866 0%, #12964b 55%, #0c7a3b 100%); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 8px 22px rgba(18, 150, 75, 0.32); }
+  .b-ghost { background: #fff; border-color: rgba(15, 80, 42, 0.18); color: var(--ink); }
+  .b-danger { background: var(--danger); color: #fff; box-shadow: 0 8px 20px rgba(210, 65, 58, 0.28); }
+  .inp { width: 100%; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; background: #fff; border: 1px solid rgba(15, 80, 42, 0.18); border-radius: 14px; color: #a9bbb1; }
+  .inp.focus { border-color: var(--green); box-shadow: 0 0 0 4px rgba(34, 184, 102, 0.16); color: var(--ink); }
+  .inp svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .toastx { padding: 12px 18px; border-radius: 999px; background: #0d3a1f; color: #eafff2; font-weight: 500; font-size: 13.5px; box-shadow: 0 16px 36px rgba(9, 45, 23, 0.3); }
+  .cardx { width: 230px; padding: 18px; border-radius: 26px; background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(12, 47, 26, 0.05), 0 4px 14px rgba(12, 47, 26, 0.05); }
+  .cardx .lg { width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(150deg, #d9ffe8, #a6f7c7); color: var(--green-dark); font-weight: 700; font-size: 21px; }
+  .cardx .nm { margin-top: 12px; font-weight: 650; font-size: 16px; }
+  .cardx .us { color: var(--ink-3); font-size: 13px; }
+  .tokens td:first-child { width: 26%; }
+  .rad { display: inline-block; width: 46px; height: 30px; border: 2px solid var(--green); background: var(--mint-softer); vertical-align: middle; }
+
+  /* uses */
+  .uses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0; }
+  .use { border-radius: 20px; overflow: hidden; border: 1px solid var(--line-strong); background: #fff; break-inside: avoid; }
+  .use .art { position: relative; height: 180px; display: grid; place-items: center; overflow: hidden; }
+  .use .cap { padding: 12px 14px 14px; font-size: 13.5px; color: var(--ink-2); }
+  .use .cap b { display: flex; align-items: center; gap: 8px; font-size: 14.5px; color: var(--ink); margin-bottom: 2px; }
+  .use .cap b::before { content: '\2713'; flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; font-size: 11px; }
+  .use.bad .cap b::before { content: '\2715'; background: var(--danger); }
+  .use.bad { border-color: rgba(210, 65, 58, 0.35); }
+  .uses.misuse { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .misuse .use .art { height: 128px; }
+  .misuse .use .cap { padding: 10px 12px 12px; font-size: 12.5px; }
+  .misuse .use .cap b { font-size: 13.5px; align-items: flex-start; line-height: 1.3; }
+  .misuse .dont-img { width: 104px; }
+
+  .taskbar { width: 92%; height: 64px; border-radius: 14px; background: #1d2a23; display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .taskbar i { width: 34px; height: 34px; border-radius: 9px; background: rgba(255, 255, 255, 0.14); }
+  .taskbar img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 0 0 2px rgba(127, 255, 182, 0.7); }
+  .explorer { width: 92%; border-radius: 12px; background: #fff; border: 1px solid #dfe6e2; font-size: 12px; color: #333; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); }
+  .explorer .row { display: grid; grid-template-columns: 24px 1fr 38px; white-space: nowrap; align-items: center; gap: 8px; padding: 7px 10px; border-top: 1px solid #f0f2f1; }
+  .explorer .row:first-child { border-top: 0; background: #f6f8f7; font-weight: 600; color: #667; }
+  .explorer .row.sel { background: #e5f3ff; }
+  .explorer img { width: 24px; height: 24px; }
+  .slide { width: 92%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; display: grid; grid-template-columns: 1.3fr 1fr; background: linear-gradient(158deg, #a8ffcd, #7fffb6 40%, #4fe391); color: #073d1d; box-shadow: 0 10px 24px rgba(7, 61, 29, 0.18); }
+  .slide div { padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .slide b { font-family: var(--font-display); font-size: 17px; line-height: 1.1; letter-spacing: -0.4px; }
+  .slide small { font-size: 9px; margin-top: 4px; }
+  .slide img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+  .avatar { width: 128px; height: 128px; border-radius: 50%; overflow: hidden; background: linear-gradient(150deg, #c4ffdd, #7fffb6 45%, #3fd583); box-shadow: 0 10px 24px rgba(7, 61, 29, 0.2); }
+  .avatar img { width: 100%; height: 100%; }
+
+  .dont-img { width: 150px; }
+  .bubble { position: absolute; top: 14px; right: 10px; padding: 6px 10px; border-radius: 12px; background: #fff; border: 2px solid #0c2f1a; font-weight: 700; font-size: 13px; color: #0c2f1a; }
+
+  /* cameos, eggs and the purple stage (edition 1.1) */
+  .keep, table.keep { break-inside: avoid; }
+  .b { white-space: nowrap; }
+  .cameos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .cameo { border-radius: 22px; overflow: hidden; border: 1px solid var(--line-strong); background: #fff; break-inside: avoid; }
+  .cameo .art { height: 200px; display: grid; place-items: center; overflow: hidden; }
+  .cameo .art.desk { background: linear-gradient(160deg, #e9fbf1, #cfeedd); }
+  .cameo .art.desk img { width: 118px; filter: drop-shadow(0 8px 10px rgba(7, 61, 29, 0.34)); }
+  .cameo .art.stage { background: #1c0638; }
+  .cameo .art.stage img { width: 100%; height: 100%; object-fit: cover; }
+  .cameo .cap { padding: 14px 16px 14px; font-size: 13.5px; color: var(--ink-2); }
+  .cameo .cap b.t { display: block; font-size: 16px; color: var(--ink); margin-bottom: 4px; }
+  .cameo .cap ul { margin: 8px 0 0; padding-left: 18px; }
+  .cameo .cap li { margin: 3px 0; }
+  .egg-art { position: relative; display: inline-block; height: 96px; aspect-ratio: 290 / 360; isolation: isolate; filter: drop-shadow(0 8px 10px rgba(60, 50, 20, 0.16)); }
+  .egg-art.broken { aspect-ratio: 431 / 360; }
+  .egg-art img { width: 100%; height: 100%; display: block; }
+  .egg-art .tint { position: absolute; inset: 0; mix-blend-mode: color; -webkit-mask: url(assets/egg.webp) center / 100% 100% no-repeat; mask: url(assets/egg.webp) center / 100% 100% no-repeat; }
+  .egg-art.broken .tint { -webkit-mask-image: url(assets/egg-broken.webp); mask-image: url(assets/egg-broken.webp); }
+  .egg-states { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; break-inside: avoid; }
+  .egg-states > div { border-radius: 22px; border: 1px solid var(--line-strong); overflow: hidden; background: #fff; }
+  .egg-states .art { height: 190px; display: grid; place-items: center; background: linear-gradient(180deg, #fcfffd, #f1faf5); }
+  .egg-states .art .egg-art { height: 140px; }
+  .egg-states .cap { padding: 12px 16px 14px; font-size: 13.5px; color: var(--ink-2); }
+  .egg-states .cap b { display: block; font-size: 15px; color: var(--ink); }
+  .egg-row { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 16px 0 8px; padding: 20px 12px 14px; border-radius: 22px; border: 1px solid var(--line-strong); background: linear-gradient(180deg, #fcfffd, #f1faf5); break-inside: avoid; }
+  .egg-row figure { margin: 0; text-align: center; font-size: 11px; color: var(--ink-3); line-height: 1.35; }
+  .egg-row .egg-art { height: 70px; }
+  .egg-row b { display: block; margin-top: 8px; font-size: 13px; color: var(--ink); }
+  .egg-row code { font-size: 10px; padding: 0 3px; border: 0; background: none; }
+  .anatomy { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; margin: 14px 0; break-inside: avoid; }
+  .anatomy .art { height: 210px; display: grid; place-items: center; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(180deg, #fcfffd, #f1faf5); }
+  .anatomy table { margin: 0; }
+  .anatomy td { padding: 7px 14px; font-size: 13.5px; }
+  .anatomy td:first-child { width: 22%; }
+  .egg-tile { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; width: 124px; }
+  .egg-wrap { position: relative; display: grid; place-items: center; width: 112px; height: 100px; }
+  .egg-count { position: absolute; top: 0; right: 4px; min-width: 24px; height: 24px; padding: 0 7px; display: grid; place-items: center; border-radius: 999px; background: #fff; color: var(--green-dark); font-size: 12px; font-weight: 700; box-shadow: 0 1px 3px rgba(12, 47, 26, 0.12), 0 0 0 1px var(--line); }
+  .egg-logo { position: absolute; left: 50%; bottom: -6px; width: 34px; height: 34px; margin-left: -17px; border-radius: 11px; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 17px; box-shadow: 0 4px 10px rgba(12, 47, 26, 0.2), 0 0 0 2px #fff; }
+  .egg-name { font-size: 14px; font-weight: 650; letter-spacing: -0.1px; color: var(--ink); }
+  .b-purple { color: #fff; background: linear-gradient(135deg, #a855f7 0%, #7c3aed 55%, #5b21b6 100%); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 8px 22px rgba(124, 58, 237, 0.42); }
+  .b-purple-ghost { background: #fff; border-color: rgba(109, 40, 217, 0.28); color: #6d28d9; }
+  .glass-demo { width: 100%; padding: 18px; border-radius: 18px; background: radial-gradient(circle at 20% 30%, #7fffb6, transparent 46%), radial-gradient(circle at 82% 70%, #8ec9f7, transparent 46%), #e4fbee; }
+  .glass-demo > div { padding: 12px 14px; border-radius: 16px; background: linear-gradient(160deg, rgba(226, 236, 244, 0.74), rgba(200, 214, 226, 0.62)); border: 1px solid rgba(255, 255, 255, 0.72); box-shadow: 0 10px 24px rgba(12, 47, 26, 0.14); font-weight: 650; font-size: 14px; }
+  .glass-demo small { display: block; font-weight: 400; color: var(--ink-2); font-size: 12px; }
+  .desk { position: relative; width: 100%; height: 100%; background: linear-gradient(180deg, #dff3ff, #c9e6f7); }
+  .desk::before { content: ''; position: absolute; left: 9%; top: 14%; width: 58%; height: 62%; border-radius: 10px; background: rgba(255, 255, 255, 0.72); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); }
+  .desk::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: #1d2a23; }
+  .desk img { position: absolute; right: 9%; bottom: 30px; width: 46px; filter: drop-shadow(0 5px 7px rgba(7, 61, 29, 0.34)); }
+
+  .egg-chips div { flex: 1; color: #0c2f1a; font-weight: 650; font-size: 11.5px; }
+  .uses:not(.misuse) .use .art { height: 130px; }
+  .uses:not(.misuse) .avatar { width: 104px; height: 104px; }
+  .files td:first-child { width: 30%; }
+  .files td:nth-child(2) { width: 46%; }
+  .files td { padding: 7px 14px; }
+  .endpage.back { margin-top: 24px; padding: 24px 30px; grid-template-columns: 110px 1fr; gap: 24px; }
+  .endpage.back img { width: 110px; }
+  @media print { .voice-cards .card { padding: 14px 16px; } .voice table td { padding: 8px 14px; } }
+  @media screen and (max-width: 760px) {
+    .uses.misuse { grid-template-columns: 1fr 1fr; }
+    .pillars, .crops, .uses, .grads { grid-template-columns: 1fr 1fr; }
+    .hero-croc, .hatch, .logo-stage, .ui-board, .onepose, .rule-list, .cameos, .egg-states, .anatomy { grid-template-columns: 1fr; }
+    .egg-row { grid-template-columns: repeat(5, 1fr); }
+    .swatches, .swatches.four, .scope, .weights { grid-template-columns: 1fr 1fr; }
+    .icons { grid-template-columns: repeat(4, 1fr); }
+    .specimen .big { font-size: 64px; }
+  }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.2"/><path d="M11.2 12.2 20 3.5M16.5 7l3 3M14 9.5l2 2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16M9.9 5.8A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a15.6 15.6 0 0 1-3 3.7M14.1 14.2A3 3 0 0 1 9.8 9.9M6.3 7.4A15.2 15.2 0 0 0 2.5 12S6 18.5 12 18.5a9.3 9.3 0 0 0 3.3-.6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7A2.5 2.5 0 0 0 13 4.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.8 11a2 2 0 0 0 2 1.9h5.4a2 2 0 0 0 2-1.9l.8-11M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="m4.5 17 4.5-4 3.5 3 2.5-2 4.5 4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6l-7-2.5Z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 14v3.5A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5V14"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 14v3.5A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5V14"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M13.5 3.5H8A2.5 2.5 0 0 0 5.5 6v12A2.5 2.5 0 0 0 8 20.5h8a2.5 2.5 0 0 0 2.5-2.5V8.5l-5-5Z"/><path d="M13.5 3.5v5h5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4.5 19.5l1-4L16 5a2.1 2.1 0 0 1 3 3L8.5 18.5l-4 1Z"/><path d="m14.5 6.5 3 3"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4.5h3A2.5 2.5 0 0 1 19.5 7v10a2.5 2.5 0 0 1-2.5 2.5h-3"/><path d="M14 12H4.5M8 8.5 4.5 12 8 15.5"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24"><path d="m13.5 9.5-8.8 8.8a1.7 1.7 0 0 0 2.4 2.4l8.8-8.8"/><path d="m11 7 3.5-3.5a4 4 0 0 1 5 0l-2 2 2.500 2.500-3.500 3.500Z"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v8"/><path d="M7 6.5a7.5 7.5 0 1 0 10 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4.5M12 17.2v.2"/></symbol>
+</svg>
+
+<!-- ================================================================ COVER -->
+<header class="cover">
+  <div class="cover-top">
+    <span class="lockup"><img src="assets/app-icon.png" alt=""><span>CrockyPass</span></span>
+    <span class="cover-kicker">Brand Manual</span>
+  </div>
+  <div class="cover-art"><img src="assets/croc.svg" alt="Croc Star"></div>
+  <div>
+    <h1>Secure. Invisible.<br>Hard to get.</h1>
+    <p class="subtitle">How CrockyPass and Croc Star look, sound and behave: the basics every designer, writer and partner needs.</p>
+    <div class="cover-meta">
+      <div><small>Brand edition</small><b>1.1 · for CrockyPass 1.1.0</b></div>
+      <div><small>Created by</small><b>Dr. Enrique Bancalari</b></div>
+      <div><small>Date</small><b>December 2026</b></div>
+    </div>
+  </div>
+</header>
+
+<main class="doc">
+
+<!-- ================================================================ CONTENTS -->
+<section class="chapter" id="about">
+  <div class="chapter-head">
+    <span class="chapter-num">i</span>
+    <div><span class="eyebrow">Before you start</span><h2>About this manual</h2></div>
+  </div>
+  <p class="lead">This manual keeps CrockyPass recognizable wherever it appears: in the app, the installer, documentation, presentations and social media. When in doubt, choose the option that feels calmer, quieter and safer.</p>
+  <table class="kv compact">
+    <tr><td>Brand</td><td>CrockyPass</td></tr>
+    <tr><td>Product version</td><td><b>1.1.0</b> (current)</td></tr>
+    <tr><td>Creator</td><td>Dr. Enrique Bancalari</td></tr>
+    <tr><td>Mascot</td><td><b>Croc Star</b>, a crocodile with exactly one signature pose</td></tr>
+    <tr><td>Brand philosophy</td><td>Secure · Invisible · Hard to get</td></tr>
+  </table>
+
+  <div class="note">
+    <span class="ico"><svg class="i"><use href="#i-info"/></svg></span>
+    <div><b class="t">New in brand edition 1.1</b><p style="margin:0">Eggers and their ten egg colors (<a href="#eggers">Chapter 5</a>), Croc Star's two in-app cameos (<a href="#crocstar">Chapter 3</a>), Stage Purple (<a href="#color">Chapter 7</a>), and the new words and the one wink (<a href="#name">Chapters 2</a> and <a href="#voice">10</a>).</p></div>
+  </div>
+
+  <div class="keep">
+  <h3 style="margin-top:26px">Contents</h3>
+  <ol class="toc">
+    <li><b>1</b><a href="#philosophy">Brand philosophy</a></li>
+    <li><b>2</b><a href="#name">The name</a></li>
+    <li><b>3</b><a href="#crocstar">Meet Croc Star</a></li>
+    <li><b>4</b><a href="#hatchling">The Hatchling: installer artwork</a></li>
+    <li><b>5</b><a href="#eggers">The egg: Eggers</a></li>
+    <li><b>6</b><a href="#logo">Logo and app icon</a></li>
+    <li><b>7</b><a href="#color">Color palette</a></li>
+    <li><b>8</b><a href="#type">Typography</a></li>
+    <li><b>9</b><a href="#ui">Icons and interface</a></li>
+    <li><b>10</b><a href="#voice">Voice and tone</a></li>
+    <li><b>11</b><a href="#uses">Approved uses</a></li>
+    <li><b>12</b><a href="#misuse">Bad uses</a></li>
+    <li><b>13</b><a href="#assets">Brand assets</a></li>
+  </ol>
+  </div>
+</section>
+
+<!-- ================================================================ 1 PHILOSOPHY -->
+<section class="chapter newpage" id="philosophy">
+  <div class="chapter-head">
+    <span class="chapter-num">1</span>
+    <div><span class="eyebrow">Chapter 1</span><h2>Brand philosophy</h2></div>
+  </div>
+  <p class="lead">CrockyPass protects the most private thing people own online: their logins. The brand stands on three words. Every color, sentence and image should prove at least one of them.</p>
+
+  <div class="pillars">
+    <div class="pillar"><span class="n">01</span><h3>Secure</h3><p>Strong by default. Real encryption, no shortcuts, no back doors, no "forgot password" trap door.</p></div>
+    <div class="pillar"><span class="n">02</span><h3>Invisible</h3><p>Present only when needed. No cloud, no account, no noise. It works quietly and leaves no trace.</p></div>
+    <div class="pillar"><span class="n">03</span><h3>Hard to get</h3><p>Friendly to its owner, stubborn with everyone else. Every attempt to break in is slow and expensive.</p></div>
+  </div>
+
+  <table class="pillar-table">
+    <tr><th>Pillar</th><th>How the product proves it</th><th>How the brand shows it</th></tr>
+    <tr><td>Secure</td><td>ChaCha20-Poly1305 encryption, keys that are never stored, verified saves, no password recovery.</td><td>Solid deep greens, steady layouts, plain and precise words. We never exaggerate and never promise what the app can't do.</td></tr>
+    <tr><td>Invisible</td><td>Runs offline, hides from screen capture, clears the clipboard after 30 seconds, locks itself. Eggers fold many Keepers into one egg.</td><td>Lots of white and soft mint, few elements per screen, quiet motion, no pop-ups shouting for attention. Croc Star never interrupts: even as Crockstar he waits to be clicked.</td></tr>
+    <tr><td>Hard to get</td><td>About 128 MB of memory per password guess, growing delays after failed sign-ins, auto-lock, five tries for the Instant PIN.</td><td>A guardian mascot with a confident grin, a single signature pose that can't be bent to other uses, and strict rules on who may use the assets.</td></tr>
+  </table>
+
+  <h3>Brand promise</h3>
+  <div class="note"><span class="ico"><svg class="i"><use href="#i-shield"/></svg></span><div><p style="font-size:19px;font-weight:650;margin:0;color:var(--green-dark)">Your passwords, guarded by Croc Star.</p><p class="muted" style="margin:4px 0 0">Official tagline. Use it as written, in sentence case, with the final period.</p></div></div>
+
+  <h3>Positioning</h3>
+  <p>For people who want their passwords safe without trusting a cloud, <b>CrockyPass</b> is the local password manager for Windows that keeps every login encrypted on their own computer. Unlike online password services, it has no account to hack, no server to breach and nothing to sync: just a vault, a master password and a crocodile on guard.</p>
+</section>
+
+<!-- ================================================================ 2 NAME -->
+<section class="chapter" id="name">
+  <div class="chapter-head">
+    <span class="chapter-num">2</span>
+    <div><span class="eyebrow">Chapter 2</span><h2>The name</h2></div>
+  </div>
+  <p class="lead">The product is <b>CrockyPass</b>: one word, two capitals. "Crocky" is the friendly guardian, "Pass" is what it guards.</p>
+
+  <div class="name-demo">
+    <span class="wordmark">CrockyPass</span>
+    <div class="name-anatomy"><span><b>C</b>rocky: capital C</span><span>no space</span><span><b>P</b>ass: capital P</span></div>
+  </div>
+
+  <div class="rule-list">
+    <div class="rule"><span class="ok">&#10003;</span><span class="sample">CrockyPass</span></div>
+    <div class="rule bad"><span class="no">&#10005;</span><span class="sample">Crocky Pass</span></div>
+    <div class="rule bad"><span class="no">&#10005;</span><span class="sample">Crockypass</span></div>
+    <div class="rule bad"><span class="no">&#10005;</span><span class="sample">CROCKYPASS</span></div>
+    <div class="rule bad"><span class="no">&#10005;</span><span class="sample">Crocky-Pass</span></div>
+    <div class="rule bad"><span class="no">&#10005;</span><span class="sample">CrocPass · CrockPass</span></div>
+  </div>
+  <p>Don't add an apostrophe-s to the name: write "the CrockyPass vault", not "CrockyPass's vault". In file names and code, where capitals are not available, use <code>crockypass</code> (as in the app's data folder). The file extension is always lowercase: <code>.crocky</code>.</p>
+
+  <h3>Croc Star and Crockstar</h3>
+  <p>Two names sound alike and are written differently on purpose. <b>Croc Star</b> is the mascot. <b>Crockstar</b> is the assistant that wears his face.</p>
+  <div class="rule-list">
+    <div class="rule"><span class="ok">&#10003;</span><span><span class="sample">Croc Star</span><br><span class="muted" style="font-size:12.5px">The mascot: two words, two capitals</span></span></div>
+    <div class="rule"><span class="ok">&#10003;</span><span><span class="sample">Crockstar</span><br><span class="muted" style="font-size:12.5px">The assistant: one word, "ck" as in CrockyPass</span></span></div>
+    <div class="rule bad"><span class="no">&#10005;</span><span class="sample">Crocstar · CrockStar · Crock Star</span></div>
+  </div>
+  <p>The assistant's full name is <b>Crockstar Assistant</b>; after the first mention, "Crockstar" is enough. It never takes "the": "click Crockstar", not "click the Crockstar".</p>
+
+  <h3>Product vocabulary</h3>
+  <p>Use these words exactly; they are part of the brand.</p>
+  <table class="compact keep">
+    <tr><th style="width:26%">Say</th><th>Meaning</th><th style="width:27%">Don't say</th></tr>
+    <tr><td>Keeper</td><td>One saved login</td><td>entry, item, credential</td></tr>
+    <tr><td>Egger</td><td>A group of Keepers, drawn as an egg</td><td>folder, category, tag</td></tr>
+    <tr><td>My Eggers · My Keepers</td><td>The two sections of the board</td><td>Groups · Ungrouped</td></tr>
+    <tr><td>Vault</td><td>A person's encrypted collection of Keepers</td><td>database, profile, cloud</td></tr>
+    <tr><td>Master password</td><td>The one password that opens a vault</td><td>passcode, PIN</td></tr>
+    <tr><td>Instant PIN</td><td>The 4 digits that open Crockstar</td><td>password, security code</td></tr>
+    <tr><td>Crocky file / <code>.crocky</code></td><td>An encrypted one-time copy of Keepers</td><td>export, dump, archive</td></tr>
+    <tr><td>Create Backup</td><td>Saves a Crocky file with everything</td><td>Export, Export all</td></tr>
+    <tr><td>Create Crocky</td><td>Saves a Crocky file with one Egger or one Keeper</td><td>Share, Send, Export</td></tr>
+    <tr><td>Load Crocky</td><td>Brings a Crocky file into a vault</td><td>Import, Restore</td></tr>
+    <tr><td>Break it</td><td>Undoes an Egger; nothing is deleted</td><td>delete, ungroup, destroy</td></tr>
+    <tr><td>Lock</td><td>Close the vault</td><td>Log out, sign out</td></tr>
+    <tr><td>Croc Star</td><td>The mascot</td><td>Crocky, Croc, the gator</td></tr>
+    <tr><td>Crockstar Assistant</td><td>Croc Star's floating face, opened with the Instant PIN</td><td>widget, bot, chatbot</td></tr>
+  </table>
+  <p class="muted" style="font-size:13px">In two places the interface uses the plain word "group" as a hint for first-time users: the + menu ("Group: an Egger full of Keepers") and the Crockstar button "Show groups". Everywhere else, and in everything written about the product, the word is Egger.</p>
+</section>
+
+<!-- ================================================================ 3 CROC STAR -->
+<section class="chapter" id="crocstar">
+  <div class="chapter-head">
+    <span class="chapter-num">3</span>
+    <div><span class="eyebrow">Chapter 3</span><h2>Meet Croc Star</h2></div>
+  </div>
+  <p class="lead">Croc Star is the guardian of every CrockyPass vault: a friendly, confident crocodile who greets the owner and quietly keeps everyone else out.</p>
+
+  <div class="hero-croc">
+    <div class="stage"><img src="assets/croc.svg" alt="Croc Star in the official pose"></div>
+    <table class="kv profile">
+      <tr><td>Name</td><td><b>Croc Star</b> (two words, both capitalized)</td></tr>
+      <tr><td>Species</td><td>Crocodile</td></tr>
+      <tr><td>Role</td><td>Guardian of the vault</td></tr>
+      <tr><td>Personality</td><td>Warm with the owner, unshakable with intruders. Calm, loyal, a little proud of his teeth.</td></tr>
+      <tr><td>Signature pose</td><td>Sitting upright, one hand waving hello, the other on the hip, tail curled to the right, a toothy grin.</td></tr>
+      <tr><td>Speaks?</td><td>No. Croc Star is a silent guardian: he never talks in speech bubbles or first person.</td></tr>
+    </table>
+  </div>
+
+  <div class="onepose">
+    <img src="assets/croc.svg" alt="">
+    <div>
+      <h3>One signature pose.</h3>
+      <p>Croc Star has <b>exactly one signature pose</b>: the one on this page. It is the only Croc Star in the logo, on covers, in documentation and in anything made to present CrockyPass. He is never redrawn, re-posed, animated limb by limb, mirrored, recolored or given new props.</p>
+      <p style="margin:0">A guardian who never changes is hard to imitate and easy to trust. The only other drawings of Croc Star are the two in-app cameos below; anything else is not official CrockyPass material.</p>
+    </div>
+  </div>
+
+  <h3>Approved crops</h3>
+  <p>The signature pose can be shown whole or cropped to the head and shoulders. These are the only two crops.</p>
+  <div class="crops">
+    <div class="crop"><div class="art"><img src="assets/croc.svg" alt=""></div><div class="cap"><b>Full body</b><span class="muted">Hero screens, covers, empty states, posters. File: <code>croc.svg</code></span></div></div>
+    <div class="crop"><div class="art"><img src="assets/croc-head.svg" alt=""></div><div class="cap"><b>Head and shoulders</b><span class="muted">App icon and small spaces. File: <code>croc-head.svg</code></span></div></div>
+    <div class="crop"><div class="art" style="background:linear-gradient(158deg,#a8ffcd,#7fffb6 45%,#4fe391)"><img src="assets/app-icon.png" alt="" style="max-height:140px"></div><div class="cap"><b>App icon</b><span class="muted">The head crop on the mint tile. File: <code>icon.png</code></span></div></div>
+  </div>
+
+  <h3>Placement</h3>
+  <ul>
+    <li>Give Croc Star room: at least a quarter of his own width of empty space on every side.</li>
+    <li>Place him on white, Paper, Mint Mist or the Swamp Glow gradient (see <a href="#color">Chapter 7</a>).</li>
+    <li>Only the soft green ground shadow included in the artwork, plus an optional diffuse drop shadow in Night Ink at 14–22 % opacity.</li>
+    <li>One Croc Star per layout. He is a guardian, not a pattern.</li>
+  </ul>
+
+  <div class="keep">
+  <h3>Two in-app cameos</h3>
+  <p>Since version 1.1.0, Croc Star plays two small parts inside the app. They are cameos: each one lives in exactly one place and never leaves it.</p>
+  <div class="cameos">
+    <div class="cameo">
+      <div class="art desk"><img src="assets/crockstar.webp" alt="The Crockstar face"></div>
+      <div class="cap"><b class="t">The Crockstar face</b>Croc Star looking straight at you: the Crockstar Assistant, floating above every window and waiting to be clicked. File: <code>crockstar.webp</code>
+        <ul>
+          <li>Only as the floating assistant, and in material that explains it.</li>
+          <li>The face alone, about 72 px on screen: no tile, ring or badge, only its soft shadow.</li>
+          <li>Silent and optional. It never pops up, blinks or asks for attention.</li>
+          <li>It turns gray while the vault waits for the master password.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cameo">
+      <div class="art stage"><img src="assets/break-it-stage.webp" alt="The Break it croc on its purple stage"></div>
+      <div class="cap"><b class="t">The Break it croc</b>Croc Star as a rock star in red sunglasses, for the one playful moment in the app: breaking an Egger. File: <code>break-it.svg</code>
+        <ul>
+          <li>Only inside the <i>Break it like The Beatles?</i> dialog.</li>
+          <li>Always on the Stage Purple spotlight stage, never on mint, white or Swamp Glow.</li>
+          <li>Never as a logo, icon, avatar, cover or sticker.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:13px">There is no third cameo. Any new drawing of Croc Star needs written approval from the creator first.</p>
+  </div>
+
+  <h3>Motion</h3>
+  <p>The signature pose may only <b>float</b>: a gentle up-and-down drift of 9 px over 5.5 seconds, as on the sign-in screen and the empty vault. No bouncing, spinning, waving animation or limb movement.</p>
+  <p>The cameos keep their own small moves. The Crockstar face pops in once, and leans a few degrees when you point at it or drag it. The Break it croc sways gently (4 px and 2° each way) under moving spotlights. All motion is switched off when the system asks for reduced motion.</p>
+</section>
+
+<!-- ================================================================ 4 HATCHLING -->
+<section class="chapter newpage" id="hatchling">
+  <div class="chapter-head">
+    <span class="chapter-num">4</span>
+    <div><span class="eyebrow">Chapter 4</span><h2>The Hatchling: installer artwork</h2></div>
+  </div>
+  <p class="lead">The Hatchling is the artwork of the CrockyPass installer and of every <code>.crocky</code> file. It is not a second pose of Croc Star: it is a product symbol that means "a vault about to hatch".</p>
+
+  <div class="hatch">
+    <div class="stage"><img src="assets/installer-hatchling.webp" alt="The Hatchling: a baby crocodile peeking out of a cracked egg"></div>
+    <div>
+      <h3 style="margin-top:0">What it stands for</h3>
+      <p>When you install CrockyPass, or hand someone a Crocky file, a new vault is waiting to be born. The egg is that vault: closed and protected until the right person opens it on their own computer.</p>
+      <div class="note warn"><span class="ico"><svg class="i"><use href="#i-alert"/></svg></span><div><b class="t">Rules for the Hatchling</b>
+        <ul>
+          <li>Never use it as the app logo or app icon: that is always Croc Star's head on the mint tile.</li>
+          <li>Never show the Hatchling and Croc Star together in the same layout.</li>
+          <li>Never call it Croc Star, give it a name of its own in marketing, or make it speak.</li>
+          <li>Use it as drawn: no new poses, recolors or effects.</li>
+          <li>Never use it for an Egger: Eggers have their own egg (<a href="#eggers">Chapter 5</a>).</li>
+        </ul></div></div>
+    </div>
+  </div>
+
+  <h3>Where the Hatchling appears (and only there)</h3>
+  <div class="scope">
+    <div><b>Installer</b>Setup and Update programs, their download links and install instructions.</div>
+    <div><b>.crocky files</b>The file icon in File Explorer and e-mail attachments.</div>
+    <div><b>Sharing guides</b>Documentation about Create Backup, Create Crocky and Load Crocky.</div>
+    <div><b>"Get CrockyPass"</b>Download buttons and first-install pages.</div>
+  </div>
+
+  <p class="muted" style="font-size:13px">Master files: <code>build/crocky-file.webp</code> (1024 × 1024, transparent) and <code>build/crocky.ico</code> (16 to 256 px). Place it on white, Paper or warm paper (#FDF8EE).</p>
+</section>
+
+<!-- ================================================================ 5 EGGERS -->
+<section class="chapter newpage" id="eggers">
+  <div class="chapter-head">
+    <span class="chapter-num">5</span>
+    <div><span class="eyebrow">Chapter 5</span><h2>The egg: Eggers</h2></div>
+  </div>
+  <p class="lead">An <b>Egger</b> is a group of Keepers, and it is always drawn as an egg. Closed, the egg is whole; opened, it cracks in two. It is the only product symbol that takes a color chosen by the user.</p>
+
+  <div class="egg-states">
+    <div><div class="art"><span class="egg-art"><img src="assets/egg.webp" alt=""></span></div><div class="cap"><b>Closed</b>The whole egg, on the board under My Eggers. File: <code>egg.webp</code></div></div>
+    <div><div class="art"><span class="egg-art broken"><img src="assets/egg-broken.webp" alt=""></span></div><div class="cap"><b>Open</b>The cracked egg, at the top of the Egger's window and nowhere else. File: <code>egg-broken.webp</code></div></div>
+  </div>
+
+  <h3>Anatomy on the board</h3>
+  <div class="anatomy">
+    <div class="art"><span class="egg-tile"><span class="egg-wrap"><span class="egg-art"><img src="assets/egg.webp" alt=""><i class="tint" style="background:#8ec9f7"></i></span><span class="egg-count">4</span><span class="egg-logo" style="background:#1d6fe0">W</span></span><span class="egg-name">Work</span></span></div>
+    <table class="kv">
+      <tr><td>Egg</td><td>96 px tall, never cropped or stretched, with a soft warm shadow</td></tr>
+      <tr><td>Count</td><td>A white pill at the top right: how many Keepers are inside</td></tr>
+      <tr><td>Image</td><td>Optional. The user's own picture as a 34 px rounded badge at the bottom center</td></tr>
+      <tr><td>Name</td><td>One line under the egg, 14 px Semibold 650, cut with an ellipsis when long</td></tr>
+      <tr><td>Place</td><td>My Eggers always sits above My Keepers, and eggs stay compact: about half the width of a Keeper card</td></tr>
+    </table>
+  </div>
+
+  <h3>Egger colors</h3>
+  <p>Natural is the artwork as drawn. The nine tints are laid over it with the <i>color</i> blend mode, so the outline, the shading and the speckles always stay visible.</p>
+  <div class="egg-row">
+    <figure><span class="egg-art"><img src="assets/egg.webp" alt=""></span><b>Natural</b><code>as drawn</code></figure>
+    <figure><span class="egg-art"><img src="assets/egg.webp" alt=""><i class="tint" style="background:#8fe3b0"></i></span><b>Mint</b><code>#8FE3B0</code></figure>
+    <figure><span class="egg-art"><img src="assets/egg.webp" alt=""><i class="tint" style="background:#8ec9f7"></i></span><b>Sky</b><code>#8EC9F7</code></figure>
+    <figure><span class="egg-art"><img src="assets/egg.webp" alt=""><i class="tint" style="background:#c3aaf5"></i></span><b>Lavender</b><code>#C3AAF5</code></figure>
+    <figure><span class="egg-art"><img src="assets/egg.webp" alt=""><i class="tint" style="background:#f7a6c4"></i></span><b>Pink</b><code>#F7A6C4</code></figure>
+    <figure><span class="egg-art"><img src="assets/egg.webp" alt=""><i class="tint" style="background:#f9b48a"></i></span><b>Peach</b><code>#F9B48A</code></figure>
+    <figure><span class="egg-art"><img src="assets/egg.webp" alt=""><i class="tint" style="background:#f4dc6a"></i></span><b>Lemon</b><code>#F4DC6A</code></figure>
+    <figure><span class="egg-art"><img src="assets/egg.webp" alt=""><i class="tint" style="background:#7fdcd3"></i></span><b>Aqua</b><code>#7FDCD3</code></figure>
+    <figure><span class="egg-art"><img src="assets/egg.webp" alt=""><i class="tint" style="background:#f08c8c"></i></span><b>Coral</b><code>#F08C8C</code></figure>
+    <figure><span class="egg-art"><img src="assets/egg.webp" alt=""><i class="tint" style="background:#b9c2cc"></i></span><b>Stone</b><code>#B9C2CC</code></figure>
+  </div>
+  <ul>
+    <li>Egger colors belong to the user. They organize; they don't decorate. Never use them for buttons, text, backgrounds or marketing.</li>
+    <li>No other tints, and no gradients, patterns or pictures painted on the shell. A picture goes in the image badge.</li>
+    <li>Don't give the colors meanings in the interface or in guides: Coral is not "danger" and Mint is not "safe".</li>
+  </ul>
+
+  <h3>How eggs move</h3>
+  <p>Eggs are the liveliest things in CrockyPass, and still small. An egg lifts and leans 3° under the pointer, wobbles while it is held, pops once when a Keeper lands inside, and cracks open with a single turn. Nothing loops: an egg at rest is still.</p>
+
+  <div class="keep">
+  <h3>The egg and the Hatchling</h3>
+  <p>CrockyPass has two eggs. They mean different things and never stand in for each other.</p>
+  <table class="compact">
+    <tr><th style="width:16%"></th><th>Egger egg</th><th>The Hatchling</th></tr>
+    <tr><td>Stands for</td><td>A group of Keepers inside a vault</td><td>A vault about to hatch: the installer and every <code>.crocky</code> file</td></tr>
+    <tr><td>Inside</td><td>Nothing. Never draw a crocodile in it</td><td>A baby crocodile peeking out</td></tr>
+    <tr><td>Color</td><td>Natural, or one of the nine tints</td><td>As drawn, never tinted</td></tr>
+    <tr><td>Appears</td><td>The board, the Egger's window, Crockstar's list of groups, guides about Eggers</td><td>Installer, file icon, download pages, sharing guides</td></tr>
+  </table>
+  <p class="muted" style="font-size:13px">A Crocky file made from one Egger still wears the Hatchling as its file icon: it is a file, not an Egger.</p>
+  </div>
+</section>
+
+<!-- ================================================================ 6 LOGO -->
+<section class="chapter newpage" id="logo">
+  <div class="chapter-head">
+    <span class="chapter-num">6</span>
+    <div><span class="eyebrow">Chapter 6</span><h2>Logo and app icon</h2></div>
+  </div>
+  <p class="lead">The CrockyPass logo is a lockup of the app icon and the wordmark. The icon can also stand alone; the wordmark can stand alone when the icon is already visible nearby.</p>
+
+  <div class="logo-stage">
+    <div class="bg-white"><span class="lbl">Primary · on white</span><span class="lk"><img src="assets/app-icon.png" alt=""><span style="color:#0c2f1a">CrockyPass</span></span></div>
+    <div class="bg-paper"><span class="lbl">On Paper</span><span class="lk"><img src="assets/app-icon.png" alt=""><span style="color:#0c2f1a">CrockyPass</span></span></div>
+    <div class="bg-mint"><span class="lbl">On Croc Mint</span><span class="lk"><img src="assets/app-icon.png" alt=""><span style="color:#073d1d">CrockyPass</span></span></div>
+    <div class="bg-ink"><span class="lbl" style="color:#7fffb6">Reversed · on Night Ink</span><span class="lk"><img src="assets/app-icon.png" alt=""><span style="color:#ffffff">CrockyPass</span></span></div>
+  </div>
+
+  <h3>Construction</h3>
+  <table class="kv">
+    <tr><td>App icon</td><td>Croc Star head-and-shoulders crop on a rounded square tile, corner radius 22 % of the tile, Icon Tile gradient (150°, #C4FFDD → #7FFFB6 → #3FD583) and a thin inner white edge</td></tr>
+    <tr><td>Wordmark</td><td>"CrockyPass" in Segoe UI Variable Display Bold, tracking −2 % to −4 %, Night Ink (#0C2F1A) on light backgrounds, white on dark</td></tr>
+    <tr><td>Lockup</td><td>Icon on the left, wordmark vertically centered; gap = 22 % of the icon height; wordmark cap height ≈ 40 % of the icon height</td></tr>
+  </table>
+
+  <h3>Clear space</h3>
+  <p>Keep a margin of at least <b>one quarter of the icon height</b> (x) free of text, edges and other graphics around the lockup.</p>
+  <div style="display:grid;place-items:center;padding:20px;border-radius:20px;border:1px solid var(--line)"><span class="clear"><span class="inner lk"><img src="assets/app-icon.png" alt=""><span>CrockyPass</span></span></span></div>
+  <p class="muted" style="text-align:center;margin-top:8px;font-size:13px">Hatched area = minimum clear space (x = ¼ of the icon height)</p>
+
+  <h3>Minimum sizes</h3>
+  <div class="sizes">
+    <figure><img src="assets/app-icon.png" alt="" style="width:96px">Icon · 96 px</figure>
+    <figure><img src="assets/app-icon.png" alt="" style="width:48px">Icon · 48 px</figure>
+    <figure><img src="assets/app-icon.png" alt="" style="width:24px">Icon · 24 px</figure>
+    <figure><img src="assets/app-icon.png" alt="" style="width:16px">16 px (minimum)</figure>
+    <figure style="margin-left:auto"><span class="lk" style="gap:6px"><img src="assets/app-icon.png" alt="" style="width:28px;height:28px"><span style="font-size:15px">CrockyPass</span></span><br>Lockup · 120 px wide (minimum)</figure>
+  </div>
+  <p>Below 24 px, Croc Star's face becomes hard to read; use the icon only where Windows requires it (taskbar, file lists). In print, the lockup is at least 30 mm wide.</p>
+</section>
+
+<!-- ================================================================ 7 COLOR -->
+<section class="chapter newpage" id="color">
+  <div class="chapter-head">
+    <span class="chapter-num">7</span>
+    <div><span class="eyebrow">Chapter 7</span><h2>Color palette</h2></div>
+  </div>
+  <p class="lead">Fresh mint and deep swamp greens on a lot of white. The palette comes straight from the app's interface and from Croc Star himself.</p>
+
+  <h3>Primary colors</h3>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#7FFFB6;color:#073d1d">Aa</div><div class="meta"><b>Croc Mint</b><code>#7FFFB6</code><br>RGB 127 255 182<br>Signature color: icon tile, hero, highlights</div></div>
+    <div class="sw"><div class="chip" style="background:#17A455;color:#fff">Aa</div><div class="meta"><b>Swamp Green</b><code>#17A455</code><br>RGB 23 164 85<br>Accents, focus rings, icons, large text</div></div>
+    <div class="sw"><div class="chip" style="background:#0E7A3C;color:#fff">Aa</div><div class="meta"><b>Deep Green</b><code>#0E7A3C</code><br>RGB 14 122 60<br>Links, labels, buttons (gradient end)</div></div>
+    <div class="sw"><div class="chip" style="background:#0A5A2C;color:#fff">Aa</div><div class="meta"><b>Forest</b><code>#0A5A2C</code><br>RGB 10 90 44<br>Headlines on mint, strong accents</div></div>
+    <div class="sw"><div class="chip" style="background:#0C2F1A;color:#7FFFB6">Aa</div><div class="meta"><b>Night Ink</b><code>#0C2F1A</code><br>RGB 12 47 26<br>Main text, dark backgrounds, toasts</div></div>
+  </div>
+
+  <h3>Supporting colors</h3>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#D6F56B;color:#0c2f1a">Aa</div><div class="meta"><b>Sunny Lime</b><code>#D6F56B</code><br>RGB 214 245 107<br>Glows and small highlights only</div></div>
+    <div class="sw"><div class="chip" style="background:#E4FBEE;color:#0a5a2c">Aa</div><div class="meta"><b>Mint Mist</b><code>#E4FBEE</code><br>RGB 228 251 238<br>Soft fills, hovers, switches</div></div>
+    <div class="sw"><div class="chip" style="background:#F6FCF8;color:#0c2f1a">Aa</div><div class="meta"><b>Paper</b><code>#F6FCF8</code><br>RGB 246 252 248<br>Page and window background</div></div>
+    <div class="sw"><div class="chip" style="background:#3D5A48;color:#fff">Aa</div><div class="meta"><b>Moss Gray</b><code>#3D5A48</code><br>RGB 61 90 72<br>Secondary text, field labels</div></div>
+    <div class="sw"><div class="chip" style="background:#7B9285;color:#fff">Aa</div><div class="meta"><b>Reed Gray</b><code>#7B9285</code><br>RGB 123 146 133<br>Hints and icons; not for long text</div></div>
+  </div>
+
+  <h3>Functional colors</h3>
+  <div class="swatches four">
+    <div class="sw"><div class="chip" style="background:#D2413A;color:#fff">Aa</div><div class="meta"><b>Alert Red</b><code>#D2413A</code><br>Delete, errors, destructive actions</div></div>
+    <div class="sw"><div class="chip" style="background:#FDEEED;color:#a52a25">Aa</div><div class="meta"><b>Alert Blush</b><code>#FDEEED</code><br>Error message backgrounds</div></div>
+    <div class="sw"><div class="chip" style="background:#FFF8E8;color:#7a5a12">Aa</div><div class="meta"><b>Amber Note</b><code>#FFF8E8</code> / <code>#7A5A12</code><br>Warnings, "Discard changes?"</div></div>
+    <div class="sw"><div class="chip" style="background:linear-gradient(90deg,#E8804A 0 25%,#E3B93C 25% 50%,#5CC477 50% 75%,#17A455 75%)"></div><div class="meta"><b>Strength scale</b><code>#E8804A</code> <code>#E3B93C</code> <code>#5CC477</code> <code>#17A455</code></div></div>
+  </div>
+
+  <div class="keep">
+  <h3>Stage Purple</h3>
+  <p>Reserved for one thing: breaking an Egger. Purple colors the Break it button and menu item, the <b>Yes Sir!</b> button and the spotlight stage of the dialog. It never appears anywhere else in CrockyPass.</p>
+  <div class="swatches four">
+    <div class="sw"><div class="chip" style="background:#7C3AED;color:#fff">Aa</div><div class="meta"><b>Stage Purple</b><code>#7C3AED</code><br>RGB 124 58 237<br>Yes Sir! button: 135° · #A855F7 → #7C3AED → #5B21B6</div></div>
+    <div class="sw"><div class="chip" style="background:#6D28D9;color:#fff">Aa</div><div class="meta"><b>Purple Ink</b><code>#6D28D9</code><br>RGB 109 40 217<br>"Break it" label and icon on white</div></div>
+    <div class="sw"><div class="chip" style="background:radial-gradient(120% 90% at 50% 100%,#6D28D9 0%,#3B0F78 48%,#1C0638 100%);color:#D8B4FE">Aa</div><div class="meta"><b>Backstage</b><code>#6D28D9</code> <code>#3B0F78</code> <code>#1C0638</code><br>The stage behind the Break it croc</div></div>
+    <div class="sw"><div class="chip" style="background:#D8B4FE;color:#3B0F78">Aa</div><div class="meta"><b>Spotlight</b><code>#D8B4FE</code><br>RGB 216 180 254<br>Light beams and the glow around the croc</div></div>
+  </div>
+  </div>
+
+  <h3>Egger colors</h3>
+  <p>Ten egg colors that the user picks for each Egger. They are shown on the egg itself in <a href="#eggers">Chapter 5</a> and are used for eggs only.</p>
+  <div class="ratio egg-chips"><div style="background:#f3e3c8">Natural</div><div style="background:#8fe3b0">Mint</div><div style="background:#8ec9f7">Sky</div><div style="background:#c3aaf5">Lavender</div><div style="background:#f7a6c4">Pink</div><div style="background:#f9b48a">Peach</div><div style="background:#f4dc6a">Lemon</div><div style="background:#7fdcd3">Aqua</div><div style="background:#f08c8c">Coral</div><div style="background:#b9c2cc">Stone</div></div>
+
+  <h3>Gradients</h3>
+  <div class="grads">
+    <div class="grad"><div class="chip" style="background:linear-gradient(158deg,#A8FFCD 0%,#7FFFB6 34%,#4FE391 70%,#2FC873 100%)"></div><div class="meta"><b>Swamp Glow</b>158° · #A8FFCD → #7FFFB6 → #4FE391 → #2FC873<br>Hero panels, covers, Croc Star stages</div></div>
+    <div class="grad"><div class="chip" style="background:linear-gradient(135deg,#22B866 0%,#12964B 55%,#0C7A3B 100%)"></div><div class="meta"><b>Guardian</b>135° · #22B866 → #12964B → #0C7A3B<br>Primary buttons, the + button, step numbers</div></div>
+    <div class="grad"><div class="chip" style="background:linear-gradient(150deg,#C4FFDD 0%,#7FFFB6 45%,#3FD583 100%)"></div><div class="meta"><b>Icon Tile</b>150° · #C4FFDD → #7FFFB6 → #3FD583<br>App icon tile and brand marks</div></div>
+  </div>
+
+  <h3>Croc Star's colors</h3>
+  <p>For illustration only. These belong to the artwork and are never used for interface elements or text.</p>
+  <div class="swatches four">
+    <div class="sw"><div class="chip" style="background:#49AF08"></div><div class="meta"><b>Croc Body</b><code>#49AF08</code> · shade <code>#3A8E04</code></div></div>
+    <div class="sw"><div class="chip" style="background:#D7FF5C"></div><div class="meta"><b>Belly</b><code>#D7FF5C</code> · shade <code>#ABD625</code></div></div>
+    <div class="sw"><div class="chip" style="background:#EFE029"></div><div class="meta"><b>Spikes</b><code>#EFE029</code></div></div>
+    <div class="sw"><div class="chip" style="background:#1F3A12"></div><div class="meta"><b>Outline</b><code>#1F3A12</code> · eye glint <code>#B199C5</code></div></div>
+  </div>
+
+  <h3>Proportions</h3>
+  <p>A typical CrockyPass layout is mostly white and paper, with mint as the signature and greens used sparingly for what matters.</p>
+  <div class="ratio">
+    <div style="flex:55;background:#fff">White & Paper 55 %</div>
+    <div style="flex:20;background:#E4FBEE;color:#0a5a2c">Mint Mist 20 %</div>
+    <div style="flex:12;background:#7FFFB6;color:#073d1d">Mint 12 %</div>
+    <div style="flex:8;background:#17A455;color:#fff">8 %</div>
+    <div style="flex:5;background:#0C2F1A;color:#7fffb6">5 %</div>
+  </div>
+  <p class="muted" style="font-size:13px">White and Paper 55 % · Mint Mist 20 % · Croc Mint 12 % · Swamp, Deep Green and Forest 8 % · Night Ink 5 %. Alert Red appears only when something can be lost, and Stage Purple only when an Egger is about to be broken.</p>
+
+  <h3>Accessible pairings</h3>
+  <table class="contrast keep">
+    <tr><th>Text</th><th>Background</th><th>Contrast</th><th>Use</th></tr>
+    <tr><td><span class="sample-chip" style="background:#fff;color:#0C2F1A;border:1px solid var(--line)">Night Ink</span></td><td>White</td><td>14.6 : 1</td><td><span class="pill aaa">AAA · any text</span></td></tr>
+    <tr><td><span class="sample-chip" style="background:#7FFFB6;color:#0C2F1A">Night Ink</span></td><td>Croc Mint</td><td>11.8 : 1</td><td><span class="pill aaa">AAA · any text</span></td></tr>
+    <tr><td><span class="sample-chip" style="background:#0A5A2C;color:#fff">White</span></td><td>Forest</td><td>8.4 : 1</td><td><span class="pill aaa">AAA · any text</span></td></tr>
+    <tr><td><span class="sample-chip" style="background:#fff;color:#3D5A48;border:1px solid var(--line)">Moss Gray</span></td><td>White</td><td>7.6 : 1</td><td><span class="pill aaa">AAA · any text</span></td></tr>
+    <tr><td><span class="sample-chip" style="background:#0E7A3C;color:#fff">White</span></td><td>Deep Green</td><td>5.4 : 1</td><td><span class="pill aa">AA · any text</span></td></tr>
+    <tr><td><span class="sample-chip" style="background:#fff;color:#6D28D9;border:1px solid var(--line)">Purple Ink</span></td><td>White</td><td>7.1 : 1</td><td><span class="pill aaa">AAA · any text</span></td></tr>
+    <tr><td><span class="sample-chip" style="background:#7C3AED;color:#fff">White</span></td><td>Stage Purple</td><td>5.7 : 1</td><td><span class="pill aa">AA · any text</span></td></tr>
+    <tr><td><span class="sample-chip" style="background:#D2413A;color:#fff">White</span></td><td>Alert Red</td><td>4.6 : 1</td><td><span class="pill aa">AA · any text</span></td></tr>
+    <tr><td><span class="sample-chip" style="background:#fff;color:#7B9285;border:1px solid var(--line)">Reed Gray</span></td><td>White</td><td>3.3 : 1</td><td><span class="pill lg">Large text and icons only</span></td></tr>
+    <tr><td><span class="sample-chip" style="background:#17A455;color:#fff">White</span></td><td>Swamp Green</td><td>3.2 : 1</td><td><span class="pill lg">Bold 18 px+ only</span></td></tr>
+    <tr><td><span class="sample-chip" style="background:#7FFFB6;color:#fff">White</span></td><td>Croc Mint</td><td>1.2 : 1</td><td><span class="pill no">Never</span></td></tr>
+  </table>
+</section>
+
+<!-- ================================================================ 8 TYPE -->
+<section class="chapter newpage" id="type">
+  <div class="chapter-head">
+    <span class="chapter-num">8</span>
+    <div><span class="eyebrow">Chapter 8</span><h2>Typography</h2></div>
+  </div>
+  <p class="lead">CrockyPass speaks in <b>Segoe UI Variable</b>, the Windows system typeface. It feels native, needs no download and keeps the app invisible inside Windows.</p>
+
+  <div class="specimen">
+    <div class="big">Aa Gg 17</div>
+    <div class="sub">Segoe UI Variable Display &amp; Text</div>
+    <div class="glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 ! @ # % &amp; ( ) · ? ¿ ¡ á é í ó ú ñ</div>
+    <div class="weights">
+      <div style="font-weight:400">Keeper<small>Regular 400 · body</small></div>
+      <div style="font-weight:500">Keeper<small>Medium 500 · meta</small></div>
+      <div style="font-weight:600">Keeper<small>Semibold 600 · labels, buttons</small></div>
+      <div style="font-weight:700">Keeper<small>Bold 700 · headings</small></div>
+    </div>
+  </div>
+
+  <h3>Typefaces</h3>
+  <table>
+    <tr><th style="width:22%">Role</th><th>Typeface</th><th style="width:36%">Fallback stack</th></tr>
+    <tr><td>Headings</td><td><b>Segoe UI Variable Display</b>, Bold 700 or Semibold 650, tight tracking</td><td>Segoe UI → system-ui → Helvetica Neue → Arial</td></tr>
+    <tr><td>Body &amp; UI</td><td><b>Segoe UI Variable Text</b>, Regular 400 to Semibold 600</td><td>Segoe UI → system-ui → Arial</td></tr>
+    <tr><td>Code &amp; files</td><td><b style="font-family:var(--mono)">Cascadia Mono</b>, for file names, paths and keys in documentation</td><td>Consolas → SF Mono → Menlo → monospace</td></tr>
+  </table>
+
+  <h3>Type scale</h3>
+  <table class="scale">
+    <tr><th>Style</th><th>Size / weight / tracking</th><th>Sample</th></tr>
+    <tr><td>Display</td><td>27 px · 700 · −0.7</td><td style="font-family:var(--font-display);font-size:27px;font-weight:700;letter-spacing:-0.7px;line-height:1.15">Your passwords, guarded.</td></tr>
+    <tr><td>Heading 1</td><td>26 px · 700 · −0.6</td><td style="font-family:var(--font-display);font-size:26px;font-weight:700;letter-spacing:-0.6px">Create your vault</td></tr>
+    <tr><td>Heading 2</td><td>22 px · 700 · −0.5</td><td style="font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:-0.5px">Create a Crocky file</td></tr>
+    <tr><td>Brand title</td><td>21 px · 700 · −0.5</td><td style="font-family:var(--font-display);font-size:21px;font-weight:700;letter-spacing:-0.5px">CrockyPass</td></tr>
+    <tr><td>Card title</td><td>16.5 px · 650 · −0.2</td><td style="font-size:16.5px;font-weight:650;letter-spacing:-0.2px">Work email</td></tr>
+    <tr><td>Body</td><td>14.5 px · 400 · line 1.45</td><td style="font-size:14.5px">Enter your username and password to unlock your Keepers.</td></tr>
+    <tr><td>Label</td><td>12.5 px · 600 · +0.2</td><td style="font-size:12.5px;font-weight:600;letter-spacing:0.2px;color:var(--ink-2)">Username or email</td></tr>
+    <tr><td>Overline</td><td>13 px · 700 · +1.2 · caps</td><td style="font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--green-deep)">New Keeper</td></tr>
+    <tr><td>Caption</td><td>12.5 px · 500</td><td style="font-size:12.5px;font-weight:500;color:var(--ink-3)">8 Keepers · 2 Eggers · encrypted on this device</td></tr>
+  </table>
+
+  <h3>Typesetting rules</h3>
+  <ul>
+    <li>Sentence case everywhere ("Create account", not "Create Account"). Capitals only for overlines.</li>
+    <li>Headings get negative tracking; body text never does.</li>
+    <li>At most three weights in one layout.</li>
+    <li>No condensed, script, handwritten, serif or novelty fonts. No outlined or 3D text.</li>
+    <li>Align left. Center only short, standalone messages such as empty states.</li>
+  </ul>
+</section>
+
+<!-- ================================================================ 9 UI -->
+<section class="chapter newpage" id="ui">
+  <div class="chapter-head">
+    <span class="chapter-num">9</span>
+    <div><span class="eyebrow">Chapter 9</span><h2>Icons and interface</h2></div>
+  </div>
+  <p class="lead">Interface elements are soft, rounded and quiet, so the user's Keepers and Croc Star stay in focus.</p>
+
+  <h3>Icon set</h3>
+  <p>Line icons on a 24 × 24 grid, 1.8 px stroke, round caps and joins, no fills. Icons take the color of the text next to them.</p>
+  <div class="icons">
+    <div><svg><use href="#i-lock"/></svg>Lock</div>
+    <div><svg><use href="#i-key"/></svg>Key</div>
+    <div><svg><use href="#i-shield"/></svg>Shield</div>
+    <div><svg><use href="#i-eye"/></svg>Show</div>
+    <div><svg><use href="#i-eye-off"/></svg>Hide</div>
+    <div><svg><use href="#i-copy"/></svg>Copy</div>
+    <div><svg><use href="#i-user"/></svg>User</div>
+    <div><svg><use href="#i-plus"/></svg>Add</div>
+    <div><svg><use href="#i-export"/></svg>Backup · Crocky</div>
+    <div><svg><use href="#i-import"/></svg>Load Crocky</div>
+    <div><svg><use href="#i-file"/></svg>File</div>
+    <div><svg><use href="#i-image"/></svg>Logo</div>
+    <div><svg><use href="#i-trash"/></svg>Delete</div>
+    <div><svg><use href="#i-check"/></svg>Done</div>
+    <div><svg><use href="#i-x"/></svg>Close</div>
+    <div><svg><use href="#i-info"/></svg>Info</div>
+    <div><svg><use href="#i-edit"/></svg>Rename</div>
+    <div><svg><use href="#i-out"/></svg>Take out</div>
+    <div><svg><use href="#i-hammer"/></svg>Break it</div>
+    <div><svg><use href="#i-search"/></svg>Search</div>
+    <div><svg><use href="#i-power"/></svg>Quit</div>
+    <div><svg><use href="#i-chevron"/></svg>Open menu</div>
+  </div>
+
+  <h3>Core components</h3>
+  <div class="ui-board">
+    <div>
+      <h4>Buttons</h4>
+      <span class="b b-primary">Unlock</span>
+      <span class="b b-ghost"><svg class="i"><use href="#i-export"/></svg>Create Backup</span>
+      <span class="b b-danger">Delete</span>
+      <span style="display:flex;gap:10px"><span class="b b-purple-ghost"><svg class="i"><use href="#i-hammer"/></svg>Break it</span><span class="b b-purple">Yes Sir!</span></span>
+      <p class="muted" style="font-size:13px;margin:0">One primary (Guardian gradient) button per view. Red only for actions that destroy data. Purple only for Break it.</p>
+    </div>
+    <div>
+      <h4>Fields</h4>
+      <span class="inp"><svg><use href="#i-user"/></svg>Your username</span>
+      <span class="inp focus"><svg><use href="#i-lock"/></svg>••••••••••••</span>
+      <p class="muted" style="font-size:13px;margin:0">48 px tall, 14 px radius. Focus: Swamp Green border with a soft 4 px mint ring.</p>
+    </div>
+    <div>
+      <h4>Keeper card</h4>
+      <div class="cardx"><span class="lg">W</span><div class="nm">Work email</div><div class="us">crocstar@example.com</div></div>
+    </div>
+    <div>
+      <h4>Messages</h4>
+      <span class="toastx">Keeper saved</span>
+      <span class="toastx" style="background:#8f2620;color:#fff">That image is too large</span>
+      <p class="muted" style="font-size:13px;margin:0">Short pill-shaped toasts at the bottom center; they disappear by themselves.</p>
+    </div>
+    <div>
+      <h4>Egger</h4>
+      <span style="display:flex;gap:6px"><span class="egg-tile"><span class="egg-wrap"><span class="egg-art"><img src="assets/egg.webp" alt=""><i class="tint" style="background:#8ec9f7"></i></span><span class="egg-count">4</span><span class="egg-logo" style="background:#1d6fe0">W</span></span><span class="egg-name">Work</span></span><span class="egg-tile"><span class="egg-wrap"><span class="egg-art"><img src="assets/egg.webp" alt=""><i class="tint" style="background:#f9b48a"></i></span><span class="egg-count">2</span></span><span class="egg-name">Home</span></span></span>
+      <p class="muted" style="font-size:13px;margin:0">An egg, a count and a name. No card behind it: the egg is the shape.</p>
+    </div>
+    <div>
+      <h4>Egger window</h4>
+      <div class="glass-demo"><div>Work<small>4 Keepers</small></div></div>
+      <p class="muted" style="font-size:13px;margin:0">Frosted glass: the board stays visible, blurred, behind an opened Egger. Used here and nowhere else.</p>
+    </div>
+  </div>
+
+  <h3>Shape and depth tokens</h3>
+  <table class="tokens">
+    <tr><th>Token</th><th>Value</th><th>Used for</th></tr>
+    <tr><td>Radius S</td><td><span class="rad" style="border-radius:12px"></span> 12 px</td><td>Buttons, small tiles</td></tr>
+    <tr><td>Radius M</td><td><span class="rad" style="border-radius:18px"></span> 18 px</td><td>Fields (14 px), badges, notes</td></tr>
+    <tr><td>Radius L</td><td><span class="rad" style="border-radius:26px"></span> 26 px</td><td>Keeper cards, panels, dialogs (26–32 px)</td></tr>
+    <tr><td>Glass</td><td>160° · rgba(226, 236, 244, 0.74) → rgba(200, 214, 226, 0.62), blur 28 px, white hairline</td><td>The opened Egger's window only</td></tr>
+    <tr><td>Shadows</td><td>Night Ink at 5–18 % opacity, large blur</td><td>Always green-tinted and soft; never pure black or hard-edged</td></tr>
+    <tr><td>Motion</td><td>cubic-bezier(0.22, 1, 0.36, 1), 150–500 ms</td><td>Fade and slide in; nothing bounces. Eggs are the one exception (<a href="#eggers">Chapter 5</a>)</td></tr>
+  </table>
+</section>
+
+<!-- ================================================================ 10 VOICE -->
+<section class="chapter newpage voice" id="voice">
+  <div class="chapter-head">
+    <span class="chapter-num">10</span>
+    <div><span class="eyebrow">Chapter 10</span><h2>Voice and tone</h2></div>
+  </div>
+  <p class="lead">CrockyPass talks like a calm, trustworthy guard: short sentences, plain words, no drama. The words are as invisible as the app.</p>
+
+  <div class="cards four voice-cards">
+    <div class="card"><h4>Calm</h4><p>No alarms, no exclamation marks (one wink aside). Errors stay polite.</p></div>
+    <div class="card"><h4>Plain</h4><p>Everyday words. No jargon on screen.</p></div>
+    <div class="card"><h4>Honest</h4><p>Say what will happen, even what can't be undone.</p></div>
+    <div class="card"><h4>Brief</h4><p>The fewest words that do the job. Then stop.</p></div>
+  </div>
+
+  <h3>Say it like this</h3>
+  <table>
+    <tr><th style="width:56%">Do</th><th>Don't</th></tr>
+    <tr><td>Keeper saved</td><td>Success!!! Credential persisted 🎉</td></tr>
+    <tr><td>There is no password recovery. If you forget it, nobody can open your data.</td><td>Oops! Forgot it? No worries!</td></tr>
+    <tr><td>Wrong username or password</td><td>The password for "Croc Star" is incorrect</td></tr>
+    <tr><td>Locked after 10 minutes of inactivity</td><td>Session timeout error 401</td></tr>
+    <tr><td>Wrong PIN. 4 tries left</td><td>ACCESS DENIED. Intruder detected</td></tr>
+    <tr><td>Egger broken. Press Ctrl+Z to put it back together</td><td>Group deleted successfully</td></tr>
+    <tr><td>Anyone who gets the file can load it, so send it privately.</td><td>Military-grade unhackable sharing</td></tr>
+    <tr><td>Your passwords, guarded by Croc Star.</td><td>The #1 most secure password app in the world</td></tr>
+  </table>
+
+  <div class="keep">
+  <h3>The one wink</h3>
+  <p>CrockyPass makes exactly one joke. When someone is about to break an Egger, the dialog asks <b>Break it like The Beatles?</b> and the answers are <b>Yes Sir!</b> and <b>Nah!</b> It works because nothing can be lost: every Keeper stays, and Ctrl + Z puts the Egger back together.</p>
+  <ul>
+    <li>It is the only place with exclamation marks, a pop-culture reference and purple.</li>
+    <li>The line under the joke stays plain and honest: <i>"Home" goes away and its 2 Keepers go back to My Keepers. Nothing is deleted.</i></li>
+    <li>Never joke where data can be lost. Deleting a Keeper stays serious, and red.</li>
+    <li>The wink stays in the dialog. Don't reuse the line in advertising, store pages or merchandise.</li>
+  </ul>
+  </div>
+
+  <h3>Writing rules</h3>
+  <ul>
+    <li>Address the user as "you". CrockyPass never says "I"; Croc Star never speaks.</li>
+    <li>Never claim the product is "unhackable", "100 % secure" or "military-grade". Describe what it actually does.</li>
+    <li>Never show real passwords or personal data in screenshots, ads or examples. Use obviously fake ones like <i>crocstar@example.com</i>.</li>
+    <li>Use the product vocabulary from <a href="#name">Chapter 2</a>. Keep button labels to one to three words.</li>
+  </ul>
+</section>
+
+<!-- ================================================================ 11 USES -->
+<section class="chapter newpage" id="uses">
+  <div class="chapter-head">
+    <span class="chapter-num">11</span>
+    <div><span class="eyebrow">Chapter 11</span><h2>Approved uses</h2></div>
+  </div>
+  <p class="lead">Croc Star, the logo and the eggs, used the right way: one signature pose, plenty of space, brand colors and a clear purpose.</p>
+
+  <div class="uses">
+    <div class="use"><div class="art" style="background:linear-gradient(180deg,#dff3ff,#c9e6f7)"><div class="taskbar"><i></i><i></i><img src="assets/app-icon.png" alt=""><i></i><i></i></div></div><div class="cap"><b>Windows taskbar and Start</b>The app icon, untouched, at system sizes.</div></div>
+    <div class="use"><div class="art" style="background:#f3f5f4"><div class="explorer"><div class="row"><span></span><span>Name</span><span>Size</span></div><div class="row sel"><img src="assets/installer-hatchling.webp" alt=""><span>Team Keepers.crocky</span><span>2 KB</span></div><div class="row"><img src="assets/installer-hatchling.webp" alt=""><span>My Keepers.crocky</span><span>3 KB</span></div></div></div><div class="cap"><b>Crocky files</b>The Hatchling as the <code>.crocky</code> file icon.</div></div>
+    <div class="use"><div class="art" style="background:#fdf8ee"><img src="assets/installer-hatchling.webp" alt="" style="height:122px"></div><div class="cap"><b>Installer and downloads</b>The Hatchling on white or warm paper.</div></div>
+    <div class="use"><div class="art" style="background:linear-gradient(158deg,#a8ffcd,#7fffb6 40%,#4fe391)"><img src="assets/croc.svg" alt="" style="height:122px;filter:drop-shadow(0 10px 12px rgba(7,61,29,.2))"></div><div class="cap"><b>Hero and covers</b>Full-body Croc Star on Swamp Glow.</div></div>
+    <div class="use"><div class="art" style="background:#f6fcf8"><div class="avatar"><img src="assets/croc-head.svg" alt=""></div></div><div class="cap"><b>Profile picture</b>Head crop on the Icon Tile gradient, in a circle.</div></div>
+    <div class="use"><div class="art" style="background:#e8eeeb"><div class="slide"><div><b>Your passwords, guarded by Croc Star.</b><small>CrockyPass 1.1.0</small></div><img src="assets/croc.svg" alt=""></div></div><div class="cap"><b>Presentations</b>Tagline, Swamp Glow and Croc Star with room to breathe.</div></div>
+    <div class="use"><div class="art"><div class="desk"><img src="assets/crockstar.webp" alt=""></div></div><div class="cap"><b>Crockstar on the desktop</b>The face alone, small, in a corner of the screen.</div></div>
+    <div class="use"><div class="art" style="background:#f6fcf8"><span style="display:flex;gap:2px;transform:scale(.86)"><span class="egg-tile"><span class="egg-wrap"><span class="egg-art"><img src="assets/egg.webp" alt=""><i class="tint" style="background:#8ec9f7"></i></span><span class="egg-count">4</span></span><span class="egg-name">Work</span></span><span class="egg-tile"><span class="egg-wrap"><span class="egg-art"><img src="assets/egg.webp" alt=""></span><span class="egg-count">7</span></span><span class="egg-name">Clients</span></span><span class="egg-tile"><span class="egg-wrap"><span class="egg-art"><img src="assets/egg.webp" alt=""><i class="tint" style="background:#f9b48a"></i></span><span class="egg-count">2</span></span><span class="egg-name">Home</span></span></span></div><div class="cap"><b>Eggers on the board</b>Whole eggs in Natural or an Egger color, name below.</div></div>
+    <div class="use"><div class="art" style="background:#1c0638"><img src="assets/break-it-stage.webp" alt="" style="width:100%;height:100%;object-fit:cover"></div><div class="cap"><b>The Break it dialog</b>The cameo croc on Stage Purple, inside the app only.</div></div>
+  </div>
+
+</section>
+
+<!-- ================================================================ 12 MISUSE -->
+<section class="chapter newpage" id="misuse">
+  <div class="chapter-head">
+    <span class="chapter-num">12</span>
+    <div><span class="eyebrow">Chapter 12</span><h2>Bad uses</h2></div>
+  </div>
+  <p class="lead">Every example below breaks the brand. Most of them bend the signature pose, move artwork out of its place or make Croc Star look less trustworthy. Don't do any of them, even "just for fun".</p>
+
+  <div class="uses misuse">
+    <div class="use bad"><div class="art" style="background:#f6fcf8"><img src="assets/croc.svg" alt="" class="dont-img" style="transform:scale(1.55,0.72)"></div><div class="cap"><b>Don't stretch or squash</b>Always scale proportionally.</div></div>
+    <div class="use bad"><div class="art" style="background:#f6fcf8"><img src="assets/croc.svg" alt="" class="dont-img" style="filter:hue-rotate(200deg) saturate(1.4)"></div><div class="cap"><b>Don't recolor</b>Croc Star is always his own greens.</div></div>
+    <div class="use bad"><div class="art" style="background:#f6fcf8"><img src="assets/croc.svg" alt="" class="dont-img" style="transform:rotate(-28deg)"></div><div class="cap"><b>Don't tilt or rotate</b>He always sits upright.</div></div>
+    <div class="use bad"><div class="art" style="background:#f6fcf8"><img src="assets/croc.svg" alt="" class="dont-img" style="transform:scaleX(-1)"></div><div class="cap"><b>Don't mirror</b>A flipped Croc Star is a new pose.</div></div>
+    <div class="use bad"><div class="art" style="background:#f6fcf8;overflow:hidden"><img src="assets/croc.svg" alt="" style="width:250px;max-width:none;transform:translate(30px,46px)"></div><div class="cap"><b>Don't crop at random</b>Use only the full body or the head crop.</div></div>
+    <div class="use bad"><div class="art" style="background:#f6fcf8"><img src="assets/croc.svg" alt="" class="dont-img"><img src="assets/croc.svg" alt="" style="position:absolute;width:62px;left:14px;bottom:10px;transform:rotate(14deg)"></div><div class="cap"><b>Don't invent poses or crowds</b>One Croc Star, one pose, once per layout.</div></div>
+    <div class="use bad"><div class="art" style="background:#49AF08"><img src="assets/croc.svg" alt="" class="dont-img"></div><div class="cap"><b>Don't lose contrast</b>No mid-green or busy backgrounds.</div></div>
+    <div class="use bad"><div class="art" style="background:repeating-linear-gradient(45deg,#ff9f1c 0 16px,#2ec4b6 16px 32px,#e71d36 32px 48px)"><img src="assets/croc.svg" alt="" class="dont-img"></div><div class="cap"><b>Don't use loud patterns or photos</b>Keep the background calm.</div></div>
+    <div class="use bad"><div class="art" style="background:#f6fcf8"><img src="assets/croc.svg" alt="" class="dont-img" style="filter:drop-shadow(0 0 6px #ff00d4) drop-shadow(0 0 14px #ff00d4) drop-shadow(6px 6px 0 #000)"></div><div class="cap"><b>Don't add effects</b>No glows, outlines, hard shadows or 3D.</div></div>
+    <div class="use bad"><div class="art" style="background:#f6fcf8"><img src="assets/croc.svg" alt="" class="dont-img"><span class="bubble">P@ssw0rd123!</span></div><div class="cap"><b>Don't make him talk or show passwords</b>Croc Star is a silent guardian.</div></div>
+    <div class="use bad"><div class="art" style="background:#f6fcf8;gap:4px"><span style="display:flex;align-items:center;gap:10px"><img src="assets/croc.svg" alt="" style="width:80px"><img src="assets/installer-hatchling.webp" alt="" style="width:76px"></span></div><div class="cap"><b>Don't pair him with the Hatchling</b>They never appear together.</div></div>
+    <div class="use bad"><div class="art" style="background:#f6fcf8;flex-direction:column"><span style="display:inline-flex;align-items:center;gap:12px"><img src="assets/app-icon.png" alt="" style="width:34px;transform:scaleY(.8)"><span style="font-family:Georgia,serif;font-style:italic;font-size:19px;color:#7a2bd9">Crocky Pass</span></span></div><div class="cap"><b>Don't alter the logo</b>Wrong name, font, color or icon shape.</div></div>
+    <div class="use bad"><div class="art" style="background:linear-gradient(158deg,#a8ffcd,#7fffb6 40%,#4fe391)"><img src="assets/break-it.svg" alt="" style="height:120px"></div><div class="cap"><b>Don't take the cameos out of the app</b>No Break it croc or Crockstar face on covers, ads or icons.</div></div>
+    <div class="use bad"><div class="art" style="background:#f6fcf8"><span style="position:relative;display:inline-block"><span class="egg-art" style="height:104px"><img src="assets/egg.webp" alt=""></span><img src="assets/croc-head.svg" alt="" style="position:absolute;left:50%;top:6px;width:66px;margin-left:-33px"></span></div><div class="cap"><b>Don't put Croc Star in the egg</b>An Egger's egg is empty; the Hatchling is not an Egger.</div></div>
+    <div class="use bad"><div class="art" style="background:#f6fcf8"><span class="egg-art" style="filter:hue-rotate(250deg) saturate(6) contrast(1.3)"><img src="assets/egg.webp" alt=""></span></div><div class="cap"><b>Don't repaint the egg</b>Only Natural and the nine Egger colors.</div></div>
+    <div class="use bad"><div class="art" style="background:#f6fcf8"><span class="b b-purple">Unlock</span></div><div class="cap"><b>Don't spread the purple</b>Stage Purple is for Break it and nothing else.</div></div>
+  </div>
+</section>
+
+<!-- ================================================================ 13 ASSETS -->
+<section class="chapter newpage" id="assets">
+  <div class="chapter-head">
+    <span class="chapter-num">13</span>
+    <div><span class="eyebrow">Chapter 13</span><h2>Brand assets</h2></div>
+  </div>
+  <p class="lead">Always start from these master files. Never trace, redraw or screenshot the artwork.</p>
+  <table class="files">
+    <tr><th>Asset</th><th>File in the CrockyPass project</th><th>Format</th></tr>
+    <tr><td>Croc Star, full body</td><td><code>src/renderer/assets/croc.svg</code></td><td>Vector SVG</td></tr>
+    <tr><td>Croc Star, head crop</td><td><code>src/renderer/assets/croc-head.svg</code></td><td>Vector SVG</td></tr>
+    <tr><td>Croc Star on mint (master)</td><td><code>31641105_6200_8_05.svg</code></td><td>SVG, 4000 px</td></tr>
+    <tr><td>Crockstar face (cameo)</td><td><code>src/renderer/assets/crockstar.webp</code></td><td>WebP, 288 × 251 px</td></tr>
+    <tr><td>Break it croc (cameo)</td><td><code>src/renderer/assets/break-it.svg</code></td><td>Vector SVG</td></tr>
+    <tr><td>Egger egg, whole</td><td><code>src/renderer/assets/egg.webp</code></td><td>WebP, 290 × 360 px</td></tr>
+    <tr><td>Egger egg, cracked</td><td><code>src/renderer/assets/egg-broken.webp</code></td><td>WebP, 431 × 360 px</td></tr>
+    <tr><td>App icon</td><td><code>build/icon.png</code></td><td>PNG, 512 px</td></tr>
+    <tr><td>Tray icon</td><td><code>src/main/tray.png</code>, <code>tray@2x.png</code></td><td>PNG, 32 and 64 px</td></tr>
+    <tr><td>The Hatchling (installer)</td><td><code>build/crocky-file.webp</code></td><td>WebP, 1024 px</td></tr>
+    <tr><td><code>.crocky</code> file icon</td><td><code>build/crocky.ico</code></td><td>ICO, 16–256 px</td></tr>
+    <tr><td>Interface colors and tokens</td><td><code>src/renderer/styles.css</code> (<code>:root</code>)</td><td>CSS variables</td></tr>
+    <tr><td>Interface icons</td><td><code>src/renderer/index.html</code> (SVG sprite)</td><td>Inline SVG</td></tr>
+  </table>
+
+  <div class="keep">
+  <h3>Using the brand</h3>
+  <ul>
+    <li>The CrockyPass name, the logo, Croc Star, the Hatchling and the Egger eggs are the property of their creator, Dr. Enrique Bancalari.</li>
+    <li>Partners and press may use the logo and the full-body Croc Star to refer to CrockyPass, following this manual and without changes.</li>
+    <li>The two cameos and the eggs are in-app artwork: show them only in screenshots of the app and in guides that explain it.</li>
+    <li>Any other use, including merchandise, new artwork or co-branding, needs written permission from the creator first.</li>
+  </ul>
+  </div>
+
+  <div class="endpage back">
+    <img src="assets/croc.svg" alt="Croc Star">
+    <div>
+      <h3>Secure. Invisible. Hard to get.</h3>
+      <p>CrockyPass Brand Manual · Brand edition 1.1 for CrockyPass <b>1.1.0</b></p>
+      <p>Created by <b>Dr. Enrique Bancalari</b> · December 2026</p>
+      <p class="muted" style="color:#0b4a25;opacity:.75;margin:0">© 2026 Dr. Enrique Bancalari. CrockyPass, Croc Star, Crockstar and the Hatchling are brand assets of CrockyPass.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

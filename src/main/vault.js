@@ -30,8 +30,13 @@ const SHARE_VERSION = 2;
 const SHARE_SECRET_LEN = 32;
 const SHARE_HEADER_LEN = SHARE_MAGIC.length + 1 + SHARE_SECRET_LEN;
 
-const LIMITS = { keepers: 2000, line: 512, notes: 20000, logo: 400000 };
+const LIMITS = { keepers: 2000, eggers: 500, line: 512, notes: 20000, logo: 400000 };
 const LOGO_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+const COLOR_RE = /^#[0-9a-f]{6}$/i;
+const B64_RE = /^[A-Za-z0-9+/=]{16,128}$/;
+const LOCK_MINUTES = { min: 1, max: 40, normal: 10 };
+const PIN_RE = /^\d{4}$/;
+const PIN_KDF = { logN: 15, r: 8, p: 1 };
 
 class VaultError extends Error {
   constructor(code, message) {
@@ -115,38 +120,104 @@ function str(v, max) {
   return typeof v === 'string' ? v.slice(0, max) : '';
 }
 
-/** Accept only the known shape, so nothing unexpected is ever stored or shown. */
-function sanitize(data) {
+function cleanId(value, seen) {
+  let id = str(value, 64).replace(/[^A-Za-z0-9_-]/g, '');
+  if (!id || seen.has(id)) id = crypto.randomUUID();
+  seen.add(id);
+  return id;
+}
+
+function cleanLogo(value) {
+  return typeof value === 'string' && value.length <= LIMITS.logo && LOGO_RE.test(value) ? value : '';
+}
+
+function stamp(value) {
+  return Number.isFinite(value) ? value : Date.now();
+}
+
+/** Settings travel inside the encrypted vault, so they belong to one account. */
+function sanitizeSettings(s) {
+  s = s && typeof s === 'object' ? s : {};
+  const minutes = Number.isFinite(s.lockMinutes) ? Math.round(s.lockMinutes) : LOCK_MINUTES.normal;
+  const pin = s.pin && typeof s.pin === 'object' && B64_RE.test(s.pin.salt) && B64_RE.test(s.pin.hash) ? { salt: s.pin.salt, hash: s.pin.hash } : null;
+  return {
+    autoLock: s.autoLock !== false,
+    lockMinutes: Math.min(LOCK_MINUTES.max, Math.max(LOCK_MINUTES.min, minutes)),
+    lockOnSystemLock: s.lockOnSystemLock !== false,
+    assistant: s.assistant === true && !!pin,
+    pin, // scrypt hash of the Instant PIN, never the PIN itself
+  };
+}
+
+/**
+ * Accept only the known shape, so nothing unexpected is ever stored or shown.
+ * A share file (share = true) carries Keepers and Eggers only, never settings.
+ */
+function sanitize(data, share) {
+  const eggerList = data && Array.isArray(data.eggers) ? data.eggers.slice(0, LIMITS.eggers) : [];
+  const eggerIds = new Set();
+  const eggers = [];
+  for (const g of eggerList) {
+    if (!g || typeof g !== 'object') continue;
+    const given = str(g.id, 64);
+    const id = cleanId(g.id, eggerIds);
+    if (id !== given) continue; // a broken id would orphan its Keepers: drop the Egger, keep the Keepers
+    eggers.push({
+      id,
+      name: str(g.name, 80),
+      color: typeof g.color === 'string' && COLOR_RE.test(g.color) ? g.color.toLowerCase() : '',
+      logo: cleanLogo(g.logo),
+      createdAt: stamp(g.createdAt),
+      updatedAt: stamp(g.updatedAt),
+    });
+  }
+  const known = new Set(eggers.map((g) => g.id));
+
   const list = data && Array.isArray(data.keepers) ? data.keepers.slice(0, LIMITS.keepers) : [];
   const seen = new Set();
   const keepers = [];
   for (const k of list) {
     if (!k || typeof k !== 'object') continue;
-    let id = str(k.id, 64).replace(/[^A-Za-z0-9_-]/g, '');
-    if (!id || seen.has(id)) id = crypto.randomUUID();
-    seen.add(id);
-    const logo = typeof k.logo === 'string' && k.logo.length <= LIMITS.logo && LOGO_RE.test(k.logo) ? k.logo : '';
     keepers.push({
-      id,
+      id: cleanId(k.id, seen),
       name: str(k.name, LIMITS.line),
-      logo,
+      logo: cleanLogo(k.logo),
       username: str(k.username, LIMITS.line),
       password: str(k.password, LIMITS.line),
       notes: str(k.notes, LIMITS.notes),
-      createdAt: Number.isFinite(k.createdAt) ? k.createdAt : Date.now(),
-      updatedAt: Number.isFinite(k.updatedAt) ? k.updatedAt : Date.now(),
+      egger: typeof k.egger === 'string' && known.has(k.egger) ? k.egger : '',
+      createdAt: stamp(k.createdAt),
+      updatedAt: stamp(k.updatedAt),
     });
   }
-  return { v: 1, keepers };
+  const out = { v: 2, keepers, eggers };
+  if (!share) out.settings = sanitizeSettings(data && data.settings);
+  return out;
 }
 
-function pack(data) {
-  return zlib.deflateRawSync(Buffer.from(JSON.stringify(sanitize(data)), 'utf8'), { level: 9 });
+function pack(data, share) {
+  return zlib.deflateRawSync(Buffer.from(JSON.stringify(sanitize(data, share)), 'utf8'), { level: 9 });
 }
 
-function unpack(plain) {
+function unpack(plain, share) {
   const json = zlib.inflateRawSync(plain, { maxOutputLength: 512 * 1024 * 1024 });
-  return sanitize(JSON.parse(json.toString('utf8')));
+  return sanitize(JSON.parse(json.toString('utf8')), share);
+}
+
+// ---- Instant PIN: only a salted scrypt hash is kept, inside the encrypted vault
+
+async function makePin(pin) {
+  if (typeof pin !== 'string' || !PIN_RE.test(pin)) throw new VaultError('INPUT', 'The PIN must be 4 digits');
+  const salt = crypto.randomBytes(16);
+  const hash = await scrypt(pin, salt, PIN_KDF, 32);
+  return { salt: salt.toString('base64'), hash: hash.toString('base64') };
+}
+
+async function checkPin(pin, record) {
+  if (typeof pin !== 'string' || !PIN_RE.test(pin) || !record) return false;
+  const want = Buffer.from(record.hash, 'base64');
+  const got = await scrypt(pin, Buffer.from(record.salt, 'base64'), PIN_KDF, want.length || 32);
+  return want.length === got.length && crypto.timingSafeEqual(want, got);
 }
 
 function validParams(p) {
@@ -270,6 +341,17 @@ class Vault {
     fs.renameSync(tmp, s.file);
   }
 
+  /** Read the open vault again from disk, with the key already in memory. */
+  read() {
+    const s = this.session;
+    if (!s) throw new VaultError('LOCKED', 'Vault is locked');
+    try {
+      return unpack(open(s.key, fs.readFileSync(s.file), HEADER_LEN));
+    } catch {
+      throw new VaultError('CORRUPT', 'Vault file is damaged');
+    }
+  }
+
   /** Re-check the password of the open vault (used before sharing). */
   async verifyPassword(password) {
     const s = this.session;
@@ -304,7 +386,7 @@ function shareKey(secret) {
 function createShareFile(data) {
   const secret = crypto.randomBytes(SHARE_SECRET_LEN);
   const header = Buffer.concat([SHARE_MAGIC, Buffer.from([SHARE_VERSION]), secret]);
-  return seal(shareKey(secret), header, pack(data));
+  return seal(shareKey(secret), header, pack(data, true));
 }
 
 function readShareFile(blob) {
@@ -315,10 +397,10 @@ function readShareFile(blob) {
   if (blob[4] > SHARE_VERSION) throw new VaultError('BADFILE', 'That share file was made by a newer CrockyPass');
   if (blob[4] !== SHARE_VERSION) throw new VaultError('BADFILE', 'That share file is not supported');
   try {
-    return unpack(open(shareKey(blob.subarray(5, SHARE_HEADER_LEN)), blob, SHARE_HEADER_LEN));
+    return unpack(open(shareKey(blob.subarray(5, SHARE_HEADER_LEN)), blob, SHARE_HEADER_LEN), true);
   } catch {
     throw new VaultError('BADFILE', 'The share file is incomplete or damaged');
   }
 }
 
-module.exports = { Vault, VaultError, createShareFile, readShareFile, sanitize, vaultFileName, normalizeUsername };
+module.exports = { Vault, VaultError, createShareFile, readShareFile, sanitize, makePin, checkPin, vaultFileName, normalizeUsername };

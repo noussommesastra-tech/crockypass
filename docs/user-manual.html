@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrockyPass User's Manual · Version 1.1.0</title>
+<link rel="stylesheet" href="manual.css">
+<style>
+  @page { @bottom-left { content: "CrockyPass User's Manual  ·  Version 1.1.0  ·  Dr. Enrique Bancalari"; } }
+  @page :first { @bottom-left { content: none; } }
+  .toc { grid-template-rows: repeat(10, auto); }
+  .keep { break-inside: avoid; }
+  table { break-inside: avoid; }
+  table.long { break-inside: auto; }
+  .ui.purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; border-color: transparent; }
+  /* a picture beside the opening paragraph */
+  .lead-art { display: grid; grid-template-columns: 96px 1fr; gap: 24px; align-items: center; margin: 6px 0 14px; break-inside: avoid; }
+  .lead-art img { width: 96px; filter: drop-shadow(0 12px 16px rgba(7, 61, 29, .16)); }
+  .lead-art .lead { margin: 0; }
+  .lead-art.small { grid-template-columns: 78px 1fr; }
+  .lead-art.small img { width: 78px; }
+  /* the Crockstar panel floats on the desktop, so its pictures have no window frame */
+  .floats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 14px; margin: 18px 0; padding: 20px 18px 8px; border-radius: 16px; border: 1px solid var(--line-strong); background: linear-gradient(160deg, #e9fbf1, #cfeedd); break-inside: avoid; }
+  .floats.two { grid-template-columns: repeat(2, 31%); justify-content: center; gap: 4px 28px; }
+  .floats figure { margin: 0; }
+  .floats img { display: block; width: 100%; height: auto; }
+  .floats figcaption { margin: 2px 0 12px; font-size: 12.5px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.2"/><path d="M11.2 12.2 20 3.5M16.5 7l3 3M14 9.5l2 2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7A2.5 2.5 0 0 0 13 4.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6l-7-2.5Z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 14v3.5A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5V14"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 14v3.5A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5V14"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M13.5 3.5H8A2.5 2.5 0 0 0 5.5 6v12A2.5 2.5 0 0 0 8 20.5h8a2.5 2.5 0 0 0 2.5-2.5V8.5l-5-5Z"/><path d="M13.5 3.5v5h5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4.5h3A2.5 2.5 0 0 1 19.5 7v10a2.5 2.5 0 0 1-2.5 2.5h-3"/><path d="M14 12H4.5M8 8.5 4.5 12 8 15.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4.5M12 17.2v.2"/></symbol>
+</svg>
+
+<!-- ================================================================ COVER -->
+<header class="cover">
+  <div class="cover-top">
+    <span class="lockup"><img src="assets/app-icon.png" alt=""><span>CrockyPass</span></span>
+    <span class="cover-kicker">User's Manual</span>
+  </div>
+  <div class="cover-art"><img src="assets/croc.svg" alt="Croc Star, the CrockyPass crocodile"></div>
+  <div>
+    <h1>Your passwords,<br>guarded by Croc Star.</h1>
+    <p class="subtitle">The complete guide to installing, using and sharing CrockyPass: the local, encrypted password manager for Windows. Now with Eggers and the Crockstar Assistant.</p>
+    <div class="cover-meta">
+      <div><small>Version</small><b>1.1.0</b></div>
+      <div><small>Created by</small><b>Dr. Enrique Bancalari</b></div>
+      <div><small>Edition</small><b>December 2026</b></div>
+    </div>
+  </div>
+</header>
+
+<main class="doc">
+
+<!-- ================================================================ ABOUT -->
+<section class="chapter" id="about">
+  <div class="chapter-head">
+    <span class="chapter-num">i</span>
+    <div><span class="eyebrow">Before you start</span><h2>About this manual</h2></div>
+  </div>
+  <p class="lead">This manual walks you through every screen of CrockyPass, from the installer to the floating Crockstar Assistant. Every screenshot was taken from the real application, version 1.1.0, using example data.</p>
+
+  <table class="kv compact">
+    <tr><td>Product</td><td>CrockyPass</td></tr>
+    <tr><td>Current version</td><td><b>1.1.0</b></td></tr>
+    <tr><td>Creator</td><td>Dr. Enrique Bancalari</td></tr>
+    <tr><td>Platform</td><td>Windows 10 and Windows 11, 64-bit</td></tr>
+    <tr><td>Installer files</td><td><code>CrockyPass-Setup-1.1.0.exe</code> (new installs) · <code>CrockyPass-Update-1.1.0.exe</code> (updates)</td></tr>
+    <tr><td>Mascot</td><td>Croc Star</td></tr>
+  </table>
+
+  <div class="note">
+    <span class="ico"><svg class="i"><use href="#i-info"/></svg></span>
+    <div><b class="t">New in version 1.1.0</b>
+    <ul>
+      <li><b>Eggers</b>: groups of Keepers shown as eggs, made by dragging one Keeper onto another (<a href="#eggers">Chapter 9</a>).</li>
+      <li><b>Settings</b>: click <b>CrockyPass</b> in the top left corner to choose how auto-lock behaves (<a href="#settings">Chapter 12</a>).</li>
+      <li><b>Crockstar Assistant</b>: a floating croc that finds a password with a 4-digit <b>Instant PIN</b> (<a href="#crockstar">Chapter 13</a>).</li>
+      <li><b>Create Backup</b> replaces the Create Crocky button, and one Egger or one Keeper can now be shared on its own (<a href="#share">Chapter 10</a>).</li>
+    </ul></div>
+  </div>
+
+  <div class="keep">
+  <h3 style="margin-top:26px">Contents</h3>
+  <ol class="toc">
+    <li><b>1</b><a href="#welcome">Welcome to CrockyPass</a></li>
+    <li><b>2</b><a href="#install">Installing and updating</a></li>
+    <li><b>3</b><a href="#first">The sign-in screen</a></li>
+    <li><b>4</b><a href="#create">Creating your vault</a></li>
+    <li><b>5</b><a href="#home">Your Keepers</a></li>
+    <li><b>6</b><a href="#add">Adding a Keeper</a></li>
+    <li><b>7</b><a href="#use">Using a Keeper every day</a></li>
+    <li><b>8</b><a href="#edit">Editing and deleting</a></li>
+    <li><b>9</b><a href="#eggers">Eggers: grouping your Keepers</a></li>
+    <li><b>10</b><a href="#share">Backups and Crocky files</a></li>
+    <li><b>11</b><a href="#load">Loading a .crocky file</a></li>
+    <li><b>12</b><a href="#settings">Settings</a></li>
+    <li><b>13</b><a href="#crockstar">Crockstar Assistant and the Instant PIN</a></li>
+    <li><b>14</b><a href="#lock">Locking and staying safe</a></li>
+    <li><b>15</b><a href="#keys">Keyboard and mouse shortcuts</a></li>
+    <li><b>16</b><a href="#data">Your data and backups</a></li>
+    <li><b>17</b><a href="#trouble">Troubleshooting and FAQ</a></li>
+    <li><b>18</b><a href="#specs">Technical specifications</a></li>
+    <li><b>19</b><a href="#history">Version history</a></li>
+  </ol>
+  </div>
+</section>
+
+<!-- ================================================================ 1 WELCOME -->
+<section class="chapter newpage" id="welcome">
+  <div class="chapter-head">
+    <span class="chapter-num">1</span>
+    <div><span class="eyebrow">Chapter 1</span><h2>Welcome to CrockyPass</h2></div>
+  </div>
+  <p class="lead">CrockyPass keeps your logins in one encrypted vault that lives only on your computer. There is no cloud, no email sign-up and no server: nothing ever leaves your device unless you decide to save a copy.</p>
+
+  <div class="cards">
+    <div class="card"><span class="k"><svg class="i"><use href="#i-shield"/></svg></span><h4>Secure</h4><p>Every byte on disk is encrypted with ChaCha20-Poly1305. Your key is rebuilt from your password each time and never stored.</p></div>
+    <div class="card"><span class="k"><svg class="i"><use href="#i-eye"/></svg></span><h4>Invisible</h4><p>No network, no account, no trace. Copied passwords vanish from the clipboard after 30 seconds and the window hides itself from screen sharing.</p></div>
+    <div class="card"><span class="k"><svg class="i"><use href="#i-lock"/></svg></span><h4>Hard to get</h4><p>Each password guess costs an attacker about 128 MB of memory, and the app locks itself when you step away.</p></div>
+  </div>
+
+  <h3>Words you will see</h3>
+  <table>
+    <tr><th style="width:26%">Term</th><th>What it means</th></tr>
+    <tr><td>Vault</td><td>Your encrypted collection of Keepers. Each username on a computer has its own vault, stored as a single encrypted file.</td></tr>
+    <tr><td>Keeper</td><td>One saved login: a name, an optional logo, a username or email, a password and free-form notes.</td></tr>
+    <tr><td>Egger</td><td>A group of Keepers, shown as an egg. Click the egg and it cracks open to show the Keepers inside.</td></tr>
+    <tr><td>Master password</td><td>The one password that unlocks your vault. It is the only key to your data, and it cannot be recovered.</td></tr>
+    <tr><td>Crocky file (<code>.crocky</code>)</td><td>An encrypted, one-time copy of Keepers that you can hand to someone else or keep safe. It can hold everything (a backup), one Egger or a single Keeper.</td></tr>
+    <tr><td>Create Backup / Load Crocky</td><td>The two buttons at the top: one saves a Crocky file with everything, the other brings a Crocky file into your vault.</td></tr>
+    <tr><td>Croc Star</td><td>The CrockyPass crocodile who guards your vault.</td></tr>
+    <tr><td>Crockstar Assistant</td><td>Croc Star's face floating on your screen, above every other window: a shortcut to find and copy a password.</td></tr>
+    <tr><td>Instant PIN</td><td>The 4 digits that open the Crockstar Assistant. It is a shortcut, not a replacement for the master password.</td></tr>
+  </table>
+
+  <h3>What CrockyPass does not do</h3>
+  <ul>
+    <li><b>No password recovery.</b> Nobody, including the creator, can open a vault without its password.</li>
+    <li><b>No sync.</b> Vaults do not travel between computers by themselves. Use a Crocky file to move a copy.</li>
+    <li><b>No browser autofill.</b> You copy a username or password and paste it where you need it.</li>
+    <li><b>No internet access at all.</b> The app blocks every network request, so it works offline and can't phone home.</li>
+  </ul>
+</section>
+
+<!-- ================================================================ 2 INSTALL -->
+<section class="chapter newpage" id="install">
+  <div class="chapter-head">
+    <span class="chapter-num">2</span>
+    <div><span class="eyebrow">Chapter 2</span><h2>Installing and updating</h2></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:6px 0 10px">
+    <img src="assets/installer-hatchling.webp" alt="The CrockyPass installer artwork: Croc Star hatching from an egg" style="width:200px;filter:drop-shadow(0 14px 18px rgba(7,61,29,.16))">
+    <div>
+      <p class="lead" style="margin-bottom:8px">Look for the hatchling. The CrockyPass installer and every <code>.crocky</code> file use this artwork: a vault that is about to hatch.</p>
+      <p class="muted" style="margin:0">Only install CrockyPass from a source you trust, such as your administrator or the creator's own distribution.</p>
+    </div>
+  </div>
+
+  <h3>System requirements</h3>
+  <table class="kv">
+    <tr><td>Operating system</td><td>Windows 10 or Windows 11, 64-bit (x64)</td></tr>
+    <tr><td>Permissions</td><td>A normal user account. No administrator rights are needed.</td></tr>
+    <tr><td>Memory</td><td>About 128 MB free while signing in (used on purpose to slow down password guessing)</td></tr>
+    <tr><td>Disk</td><td>About 400 MB for the program; vaults are usually well under 1 MB</td></tr>
+    <tr><td>Internet</td><td>Not required, and not used</td></tr>
+  </table>
+
+  <h3>Installing for the first time</h3>
+  <ol class="steps">
+    <li>Double-click <code>CrockyPass-Setup-1.1.0.exe</code>.</li>
+    <li>The installer runs in one click and installs CrockyPass for your Windows user only. There are no screens to fill in.</li>
+    <li>It creates a <b>CrockyPass</b> shortcut on your desktop and in the Start menu, and registers the <code>.crocky</code> file type so these files open in CrockyPass.</li>
+    <li>CrockyPass opens by itself when the installation finishes. Continue with <a href="#first">Chapter 3</a>.</li>
+  </ol>
+  <div class="note warn">
+    <span class="ico"><svg class="i"><use href="#i-alert"/></svg></span>
+    <div><b class="t">If Windows SmartScreen shows a warning</b><p>Windows may warn about programs it has not seen often. Only continue if the file came from a trusted source; otherwise ask your administrator for a fresh copy.</p></div>
+  </div>
+
+  <h3>Updating an existing installation</h3>
+  <p>Use <code>CrockyPass-Update-1.1.0.exe</code> to update a computer that already has CrockyPass.</p>
+  <ol class="steps">
+    <li>Close CrockyPass. If the Crockstar Assistant is on, use <b>Quit CrockyPass</b> in Settings or on the tray icon, so it is not left running.</li>
+    <li>Double-click <code>CrockyPass-Update-1.1.0.exe</code>.</li>
+    <li>Before anything changes, the updater keeps an untouched copy of your encrypted vaults in <code>%APPDATA%\crockypass\vaults\backup-before-1.1.0</code>.</li>
+    <li>Only the program files are replaced. Your vaults are never modified or removed by the installer.</li>
+  </ol>
+  <p>If CrockyPass is not installed yet for your Windows user, the updater stops and tells you to use CrockyPass-Setup instead.</p>
+  <div class="note">
+    <span class="ico"><svg class="i"><use href="#i-shield"/></svg></span>
+    <div><b class="t">Coming from an earlier version?</b>
+    <ul>
+      <li><b>From 1.0.1:</b> your vault opens exactly as it is. Your Keepers appear under My Keepers and the settings start with their normal values. There is nothing to convert.</li>
+      <li><b>From 1.0.0:</b> those vaults used the older Blowfish cipher. The first time you sign in, your vault is converted to ChaCha20-Poly1305 automatically, and the original file is kept byte for byte in the <code>backup-before-1.0.1</code> folder first.</li>
+    </ul></div>
+  </div>
+
+  <h3>Uninstalling</h3>
+  <p>Open <b>Windows Settings → Apps → Installed apps</b>, find <b>CrockyPass</b> and choose <b>Uninstall</b>. Your encrypted vault files in <code>%APPDATA%\crockypass\vaults</code> are left in place, so a later reinstall finds them again. Delete that folder yourself only if you are sure you no longer need any of its vaults.</p>
+</section>
+
+<!-- ================================================================ 3 SIGN-IN -->
+<section class="chapter newpage" id="first">
+  <div class="chapter-head">
+    <span class="chapter-num">3</span>
+    <div><span class="eyebrow">Chapter 3</span><h2>The sign-in screen</h2></div>
+  </div>
+  <p class="lead">Every session starts here. Croc Star greets you on the left; the form on the right either unlocks an existing vault or creates a new one.</p>
+
+  <figure class="shot" data-shot="01-signin" data-alt="CrockyPass sign-in screen" data-marks="art:1:tr:-34:34, tabs:2:l:-22, username:3:l:-66, password:4:l:-22, eye:5:t, submit:6:l:-22, foot:7:l:-22">
+    <figcaption><b>Figure 3.1</b> · The sign-in screen on first launch</figcaption>
+  </figure>
+  <ol class="legend">
+    <li><b>1</b><span>Welcome panel with Croc Star and the three promises of CrockyPass.</span></li>
+    <li><b>2</b><span><span class="ui">Sign in</span> / <span class="ui">Create account</span> switch.</span></li>
+    <li><b>3</b><span><b>Username</b>: the name you chose for your vault.</span></li>
+    <li><b>4</b><span><b>Password</b>: your master password.</span></li>
+    <li><b>5</b><span>Eye button: show or hide what you typed.</span></li>
+    <li><b>6</b><span><span class="ui primary">Unlock</span> opens your vault.</span></li>
+    <li><b>7</b><span>Reminder: there is no password recovery.</span></li>
+  </ol>
+
+  <div class="note">
+    <span class="ico"><svg class="i"><use href="#i-info"/></svg></span>
+    <div><b class="t">How to read the screenshots</b>
+    <p>Dark numbered circles such as <b style="display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#0c2f1a;color:#7fffb6;font-size:11px">1</b> point at parts of the screen; the list under each picture explains them in the same order. Buttons are written like <span class="ui">Lock</span>, keys like <kbd>Ctrl</kbd> + <kbd>L</kbd>, and messages the app shows like <span class="msg">Keeper saved</span>.</p></div>
+  </div>
+
+  <h3>Signing in</h3>
+  <ol class="steps">
+    <li>Type your <b>username</b>. Capital letters don't matter: <i>Croc Star</i> and <i>croc star</i> open the same vault.</li>
+    <li>Type your <b>master password</b>. Click the eye if you want to check what you typed.</li>
+    <li>Press <kbd>Enter</kbd> or click <span class="ui primary">Unlock</span>. Unlocking takes about a second; that pause is part of the protection.</li>
+  </ol>
+  <figure class="shot" data-shot="16-wrong-password" data-alt="Wrong username or password message" data-marks="error:1:l:-22" data-hl="error">
+    <figcaption><b>Figure 3.2</b> · A wrong username or password is rejected with the same message</figcaption>
+  </figure>
+  <p>If the username or the password is wrong you'll see <span class="msg err">Wrong username or password</span>. CrockyPass never says which of the two was wrong, so nobody can use the sign-in screen to find out which usernames exist. After three failed attempts in a row, each new attempt waits a little longer (up to 8 seconds).</p>
+</section>
+
+<!-- ================================================================ 4 CREATE -->
+<section class="chapter newpage" id="create">
+  <div class="chapter-head">
+    <span class="chapter-num">4</span>
+    <div><span class="eyebrow">Chapter 4</span><h2>Creating your vault</h2></div>
+  </div>
+  <p class="lead">A vault takes less than a minute to create. You only need a username and a strong master password: no email, no phone number.</p>
+
+  <figure class="shot" data-shot="02-register" data-alt="Create account form, filled in" data-marks="tabs:1:r:18, username:2:l:-66, password:3:l:-22, confirm:4:tr, strength:5:l:-22, file:6:l:-22, submit:7:l:-22">
+    <figcaption><b>Figure 4.1</b> · The Create account form, ready to submit</figcaption>
+  </figure>
+  <ol class="legend">
+    <li><b>1</b><span>The <span class="ui">Create account</span> tab is selected.</span></li>
+    <li><b>2</b><span><b>Username</b>: any name, 3 to 64 characters.</span></li>
+    <li><b>3</b><span><b>Password</b>: your new master password.</span></li>
+    <li><b>4</b><span><b>Confirm password</b>: type it again.</span></li>
+    <li><b>5</b><span>Strength meter, updated as you type.</span></li>
+    <li><b>6</b><span>Optional: start from someone's <code>.crocky</code> file (<a href="#load">Chapter 11</a>).</span></li>
+    <li><b>7</b><span><span class="ui primary">Create account</span> creates and opens the vault.</span></li>
+  </ol>
+
+  <h3>Step by step</h3>
+  <ol class="steps">
+    <li>Click <span class="ui">Create account</span> at the top of the form.</li>
+    <li>Choose a <b>username</b>. It only needs to be unique on this computer; it is not an email address and it is never sent anywhere.</li>
+    <li>Type a <b>master password</b> of at least 8 characters and watch the meter. Aim for <b>Strong</b>.</li>
+    <li>Type the same password in <b>Confirm password</b>.</li>
+    <li>Click <span class="ui primary">Create account</span>. Your empty vault opens right away.</li>
+  </ol>
+
+  <h3>The strength meter</h3>
+  <div class="pair">
+    <figure class="shot" data-shot="02a-register-weak" data-alt="Strength meter showing Too short" data-hl="strength"><figcaption><b>Figure 4.2</b> · Too short: one orange bar</figcaption></figure>
+    <figure class="shot" data-shot="02-register" data-alt="Strength meter showing Strong" data-hl="strength"><figcaption><b>Figure 4.3</b> · Strong: four green bars</figcaption></figure>
+  </div>
+  <table>
+    <tr><th style="width:22%">Rating</th><th>What it takes</th></tr>
+    <tr><td>Too short</td><td>Fewer than 8 characters. The account can't be created.</td></tr>
+    <tr><td>Weak</td><td>8 characters or more, but short or made of very few different characters.</td></tr>
+    <tr><td>Fair</td><td>10+ characters using at least two kinds: lowercase, uppercase, digits, symbols.</td></tr>
+    <tr><td>Good</td><td>12+ characters using at least three kinds.</td></tr>
+    <tr><td>Strong</td><td>16+ characters using three kinds, or 20+ characters using two kinds.</td></tr>
+  </table>
+  <div class="note">
+    <span class="ico"><svg class="i"><use href="#i-key"/></svg></span>
+    <div><b class="t">Tip: use a passphrase</b><p>Four or five unrelated words with a number and a symbol, such as <i>Swamp-Guard-Lantern-2026!</i>, are long, strong and easy to remember. Don't reuse a password you use anywhere else.</p></div>
+  </div>
+
+  <h3>If something is not right</h3>
+  <figure class="shot" data-shot="03-register-mismatch" data-alt="The two passwords do not match message" data-marks="error:1:l:-22" data-hl="error">
+    <figcaption><b>Figure 4.4</b> · The two passwords don't match</figcaption>
+  </figure>
+  <table>
+    <tr><th style="width:44%">Message</th><th>What to do</th></tr>
+    <tr><td><span class="msg err">Choose a username with at least 3 characters.</span></td><td>Make the username longer.</td></tr>
+    <tr><td><span class="msg err">Your password needs at least 8 characters.</span></td><td>Make the password longer.</td></tr>
+    <tr><td><span class="msg err">The two passwords do not match.</span></td><td>Type the confirmation again, exactly the same.</td></tr>
+    <tr><td><span class="msg err">That username is already registered on this device</span></td><td>Sign in with it instead, or pick another username.</td></tr>
+  </table>
+
+  <div class="note danger">
+    <span class="ico"><svg class="i"><use href="#i-alert"/></svg></span>
+    <div><b class="t">Write your master password down somewhere safe</b><p>There is no "forgot password" link. If you lose the master password, the vault stays encrypted forever and nobody can open it. Keep a paper copy somewhere private, or a recent backup file that someone you trust can load for you.</p></div>
+  </div>
+</section>
+
+<!-- ================================================================ 5 HOME -->
+<section class="chapter newpage" id="home">
+  <div class="chapter-head">
+    <span class="chapter-num">5</span>
+    <div><span class="eyebrow">Chapter 5</span><h2>Your Keepers</h2></div>
+  </div>
+  <p class="lead">After you unlock, you land on your Keepers. A brand-new vault is empty and Croc Star invites you to add your first login.</p>
+
+  <figure class="shot" data-shot="04-empty" data-alt="Empty vault" data-marks="brand:1:tl, share:2:b:0:24, load:3:b:0:24, lock:4:b:0:24, add:5:tl">
+    <figcaption><b>Figure 5.1</b> · A new, empty vault</figcaption>
+  </figure>
+  <ol class="legend">
+    <li><b>1</b><span><b>CrockyPass</b> and the number of Keepers. Click it to open Settings (<a href="#settings">Chapter 12</a>).</span></li>
+    <li><b>2</b><span><span class="ui">Create Backup</span>: save a copy of everything (<a href="#share">Chapter 10</a>).</span></li>
+    <li><b>3</b><span><span class="ui">Load Crocky</span>: bring Keepers from a file (<a href="#load">Chapter 11</a>).</span></li>
+    <li><b>4</b><span><span class="ui">Lock</span>: close the vault right now.</span></li>
+    <li><b>5</b><span><span class="ui primary">Add your first Keeper</span>.</span></li>
+  </ol>
+
+  <h3>My Keepers</h3>
+  <p>Once you have Keepers, each one is a card under <b>My Keepers</b>. Cards appear in the order you added them, and you can drag them into the order you prefer.</p>
+  <figure class="shot" data-shot="07-grid" data-alt="My Keepers with six Keepers" data-marks="brand:1:tl, sechead:2:r:28, card:3:tr:-8:8, copyuser:4:b:-14:22, copypass:5:b:16:22, newtile:6:tl, fab:7:tl, share:8:b:0:24, load:9:b:0:24, lock:10:b:0:24">
+    <figcaption><b>Figure 5.2</b> · A vault with six Keepers</figcaption>
+  </figure>
+  <ol class="legend">
+    <li><b>1</b><span>Settings, and the Keeper count. Everything is <i>encrypted on this device</i>.</span></li>
+    <li><b>2</b><span><b>My Keepers</b> and how many are loose. Click the heading to fold the section.</span></li>
+    <li><b>3</b><span>A Keeper card: logo, name and username. Click it to open.</span></li>
+    <li><b>4</b><span>Copy the username without opening the Keeper.</span></li>
+    <li><b>5</b><span>Copy the password without opening the Keeper.</span></li>
+    <li><b>6</b><span><b>New Keeper</b> tile.</span></li>
+    <li><b>7</b><span>Floating <b>+</b> button: a Keeper or a Group.</span></li>
+    <li><b>8</b><span><span class="ui">Create Backup</span>: save a copy of everything.</span></li>
+    <li><b>9</b><span><span class="ui">Load Crocky</span>: add Keepers from a file.</span></li>
+    <li><b>10</b><span><span class="ui">Lock</span>: close the vault.</span></li>
+  </ol>
+  <p>Passwords are never shown on the cards: you only see dots. A Keeper without a logo shows the first letter of its name.</p>
+
+  <h3>My Eggers and My Keepers</h3>
+  <p>As soon as you group Keepers into Eggers (<a href="#eggers">Chapter 9</a>), the board has two sections: <b>My Eggers</b> on top, compact, and <b>My Keepers</b> below with the Keepers that are not inside any Egger. If every Keeper lives in an Egger, only My Eggers is shown.</p>
+  <figure class="shot" data-shot="24-board" data-alt="The board with two Eggers and two loose Keepers" data-marks="count:1:r:28, seceggers:2:r:28, egg2:3:r:12:22, egg2:4:tr:18:24, egglogo:5:l:-26, seckeepers:6:r:28, card:7:tr:-8:8, fab:8:tl">
+    <figcaption><b>Figure 5.3</b> · Two Eggers on top, two loose Keepers below</figcaption>
+  </figure>
+  <ol class="legend">
+    <li><b>1</b><span>The count now shows Keepers and Eggers.</span></li>
+    <li><b>2</b><span><b>My Eggers</b>. Click the heading to fold the section.</span></li>
+    <li><b>3</b><span>An Egger: its egg, in its color, with its name below.</span></li>
+    <li><b>4</b><span>How many Keepers are inside.</span></li>
+    <li><b>5</b><span>The Egger's own image, if you gave it one.</span></li>
+    <li><b>6</b><span><b>My Keepers</b>: the Keepers outside every Egger.</span></li>
+    <li><b>7</b><span>A loose Keeper. Drag it onto an egg to put it inside.</span></li>
+    <li><b>8</b><span>Floating <b>+</b> button.</span></li>
+  </ol>
+
+  <div class="keep">
+  <h3>The + button</h3>
+  <p>The green <b>+</b> button in the corner asks what you want to add.</p>
+  <figure class="shot" data-shot="20-plus-menu" data-alt="The plus button menu: Keeper or Group" data-marks="keeper:1:l:-28, group:2:l:-28, fab:3:l:-28">
+    <figcaption><b>Figure 5.4</b> · The + button offers a Keeper or a Group</figcaption>
+  </figure>
+  <ol class="legend">
+    <li><b>1</b><span><b>Keeper</b>: one login. Opens the New Keeper panel (<a href="#add">Chapter 6</a>).</span></li>
+    <li><b>2</b><span><b>Group</b>: an Egger full of Keepers (<a href="#eggers">Chapter 9</a>).</span></li>
+    <li><b>3</b><span>The button turns into <b>×</b>. Click it, or press <kbd>Esc</kbd>, to close the menu.</span></li>
+  </ol>
+  </div>
+</section>
+
+<!-- ================================================================ 6 ADD -->
+<section class="chapter newpage" id="add">
+  <div class="chapter-head">
+    <span class="chapter-num">6</span>
+    <div><span class="eyebrow">Chapter 6</span><h2>Adding a Keeper</h2></div>
+  </div>
+  <p class="lead">A Keeper holds one login. Open a new one with <span class="ui primary">Add your first Keeper</span>, the <b>New Keeper</b> tile, the floating <b>+</b> button (choose <b>Keeper</b>) or <kbd>Ctrl</kbd> + <kbd>N</kbd>.</p>
+
+  <figure class="shot" data-shot="05-panel-new" data-alt="Empty New Keeper panel">
+    <figcaption><b>Figure 6.1</b> · The New Keeper panel slides in from the right</figcaption>
+  </figure>
+
+  <h3>Fill in the Keeper</h3>
+  <figure class="shot" data-shot="06-panel-filled" data-alt="New Keeper panel filled in" data-marks="logo:1:l:-14, name:2:t:40:-6, loadlogo:3:b:0:12, user:4:l:-60, copyuser:5:t, pass:6:l:-60, eye:7:t, copypass:8:b:0:10, notes:9:l:-14, cancel:10:b:0:12, save:11:b:0:12">
+    <figcaption><b>Figure 6.2</b> · A complete Keeper with a logo, before saving</figcaption>
+  </figure>
+  <ol class="legend">
+    <li><b>1</b><span>Logo area: click it or drop an image on it.</span></li>
+    <li><b>2</b><span><b>Keeper name</b>, for example "Work email".</span></li>
+    <li><b>3</b><span><span class="ui">Load logo</span> / <span class="ui">Change logo</span>, and <b>Remove</b>.</span></li>
+    <li><b>4</b><span><b>Username or email</b> for that site.</span></li>
+    <li><b>5</b><span>Copy the username.</span></li>
+    <li><b>6</b><span><b>Password</b> for that site.</span></li>
+    <li><b>7</b><span>Show or hide the password.</span></li>
+    <li><b>8</b><span>Copy the password.</span></li>
+    <li><b>9</b><span><b>Notes</b>: recovery codes, security answers, links.</span></li>
+    <li><b>10</b><span><span class="ui">Cancel</span> closes without saving.</span></li>
+    <li><b>11</b><span><span class="ui primary">Save Keeper</span> stores it, encrypted.</span></li>
+  </ol>
+
+  <ol class="steps">
+    <li>Type a <b>Keeper name</b> so you can recognize it on the board.</li>
+    <li>Optionally add a <b>logo</b>: click the dashed square or <span class="ui">Load logo</span>, or drag an image file onto the square. PNG, JPEG, WebP, GIF, SVG, ICO and BMP are accepted.</li>
+    <li>Enter the <b>username or email</b> and the <b>password</b> exactly as the website expects them.</li>
+    <li>Add anything else worth remembering in <b>Notes</b>.</li>
+    <li>Click <span class="ui primary">Save Keeper</span> or press <kbd>Ctrl</kbd> + <kbd>S</kbd>. You'll see <span class="msg">Keeper added</span>.</li>
+  </ol>
+
+  <div class="note">
+    <span class="ico"><svg class="i"><use href="#i-info"/></svg></span>
+    <div><b class="t">Good to know</b>
+    <ul>
+      <li>A Keeper needs at least a name, username, password, note or logo. An empty one shows <span class="msg">Add at least a name, username or password</span>.</li>
+      <li>Logos are redrawn at up to 192 × 192 pixels and saved <i>inside</i> your encrypted vault. The original image file is not touched or kept.</li>
+      <li>Limits: name 80 characters, username and password 512 characters, notes 20,000 characters, and up to 2,000 Keepers per vault.</li>
+      <li>To add a Keeper straight into an Egger, open the Egger and click <span class="ui primary">New Keeper</span> there (<a href="#eggers">Chapter 9</a>).</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ================================================================ 7 USE -->
+<section class="chapter newpage" id="use">
+  <div class="chapter-head">
+    <span class="chapter-num">7</span>
+    <div><span class="eyebrow">Chapter 7</span><h2>Using a Keeper every day</h2></div>
+  </div>
+  <p class="lead">Most of the time you only need to copy a username and a password and paste them into a website or app.</p>
+
+  <figure class="shot" data-shot="08-copied" data-alt="Password copied message" data-marks="copypass:1:t:0:-26, toast:2:l:-28" data-hl="copypass">
+    <figcaption><b>Figure 7.1</b> · Copying a password straight from its card</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Find the Keeper on the board. If it is inside an Egger, click the egg first.</li>
+    <li>Click the <b>person</b> icon <svg class="i"><use href="#i-user"/></svg> to copy the username, then paste it with <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li>
+    <li>Click the <b>copy</b> icon <svg class="i"><use href="#i-copy"/></svg> to copy the password, then paste it.</li>
+    <li>The message <span class="msg">Password copied. Clipboard clears in 30 seconds</span> confirms it.</li>
+  </ol>
+  <div class="note">
+    <span class="ico"><svg class="i"><use href="#i-shield"/></svg></span>
+    <div><b class="t">The clipboard cleans itself</b><p>30 seconds after you copy, CrockyPass empties the clipboard, so a password doesn't linger where other programs can read it. If you copied something else in the meantime, your new clipboard content is left alone. The clipboard is also cleared when you quit CrockyPass.</p></div>
+  </div>
+
+  <h3>Seeing a password</h3>
+  <p>Open the Keeper by clicking its card, then click the eye <svg class="i"><use href="#i-eye"/></svg> next to the password (Figure 6.2, marker 7). Click it again to hide the password. Every time you open a Keeper the password starts hidden.</p>
+
+  <h3>The right-click menu</h3>
+  <p>Right-click any Keeper, on the board or inside an opened Egger, for its shortcuts.</p>
+  <figure class="shot" data-shot="19-keeper-menu" data-alt="Right-click menu of a Keeper">
+    <figcaption><b>Figure 7.2</b> · Right-click a Keeper</figcaption>
+  </figure>
+  <table>
+    <tr><th style="width:32%">Menu item</th><th>What it does</th></tr>
+    <tr><td>Open</td><td>Opens the Keeper, the same as clicking its card.</td></tr>
+    <tr><td>Copy username · Copy password</td><td>Copies it; the clipboard clears in 30 seconds.</td></tr>
+    <tr><td>Create Crocky</td><td>Saves a <code>.crocky</code> file with this Keeper only (<a href="#share">Chapter 10</a>).</td></tr>
+    <tr><td>Take out of this Egger</td><td>Only for a Keeper that is inside an Egger: sends it back to My Keepers.</td></tr>
+    <tr><td style="color:var(--danger)">Delete</td><td>Removes the Keeper, after asking (<a href="#edit">Chapter 8</a>).</td></tr>
+  </table>
+  <p>When you are working in another program, the Crockstar Assistant is faster still: click the croc, type your PIN and copy (<a href="#crockstar">Chapter 13</a>).</p>
+</section>
+
+<!-- ================================================================ 8 EDIT -->
+<section class="chapter newpage" id="edit">
+  <div class="chapter-head">
+    <span class="chapter-num">8</span>
+    <div><span class="eyebrow">Chapter 8</span><h2>Editing and deleting</h2></div>
+  </div>
+
+  <h3>Editing a Keeper</h3>
+  <ol class="steps">
+    <li>Click the Keeper's card. The panel opens with its current details.</li>
+    <li>Change any field, the logo or the notes.</li>
+    <li>Click <span class="ui primary">Save Keeper</span> (or <kbd>Ctrl</kbd> + <kbd>S</kbd>). You'll see <span class="msg">Keeper saved</span>.</li>
+  </ol>
+  <figure class="shot" data-shot="09-discard" data-alt="Discard your changes bar" data-marks="bar:1:l:-12, keep:2:b:0:14, discard:3:b:0:14, del:4:tl">
+    <figcaption><b>Figure 8.1</b> · CrockyPass asks before throwing away unsaved changes</figcaption>
+  </figure>
+  <ol class="legend">
+    <li><b>1</b><span><b>Discard your changes?</b> appears if you close with unsaved edits.</span></li>
+    <li><b>2</b><span><span class="ui">Keep editing</span> returns to the form.</span></li>
+    <li><b>3</b><span><span class="ui danger">Discard</span> closes and forgets the edits.</span></li>
+    <li><b>4</b><span><b>Delete</b> removes this Keeper (see below).</span></li>
+  </ol>
+
+  <h3>Deleting a Keeper</h3>
+  <ol class="steps">
+    <li>Open the Keeper and click <b style="color:var(--danger)">Delete</b> at the bottom left of the panel, or right-click the Keeper and choose <b>Delete</b>.</li>
+    <li>Read the confirmation: it names the Keeper that will be removed.</li>
+    <li>Click <span class="ui danger">Delete</span> to confirm, or <span class="ui">Cancel</span> to keep it.</li>
+  </ol>
+  <figure class="shot" data-shot="10-delete" data-alt="Delete this Keeper confirmation" data-marks="no:1:b:0:14, yes:2:b:0:14">
+    <figcaption><b>Figure 8.2</b> · Deleting always asks first</figcaption>
+  </figure>
+  <div class="note danger">
+    <span class="ico"><svg class="i"><use href="#i-alert"/></svg></span>
+    <div><b class="t">Deleting is permanent</b><p>There is no trash, and <kbd>Ctrl</kbd> + <kbd>Z</kbd> does not bring a deleted Keeper back. If you have a recent backup, you can recover it with <span class="ui">Load Crocky</span>: only the missing Keepers are added.</p></div>
+  </div>
+</section>
+
+<!-- ================================================================ 9 EGGERS -->
+<section class="chapter newpage" id="eggers">
+  <div class="chapter-head">
+    <span class="chapter-num">9</span>
+    <div><span class="eyebrow">Chapter 9</span><h2>Eggers: grouping your Keepers</h2></div>
+  </div>
+  <div class="lead-art">
+    <img src="assets/egg.webp" alt="A whole egg: a closed Egger">
+    <p class="lead">An Egger is a group of Keepers that takes the room of one egg. Use Eggers for anything that belongs together: the accounts of one website, everything for work, the logins of one client. A Keeper lives in one Egger at a time, or loose in My Keepers.</p>
+  </div>
+
+  <h3>Creating an Egger</h3>
+  <h4>A. With the + button</h4>
+  <ol class="steps">
+    <li>Click the green <b>+</b> button and choose <b>Group</b>.</li>
+    <li>Type a name for the Egger and pick its color.</li>
+    <li>Tick the loose Keepers you want inside. You can also leave it empty and fill it later.</li>
+    <li>Click <span class="ui primary">Create Egger</span>. You'll see <span class="msg">Egger created with 4 Keepers</span>.</li>
+  </ol>
+  <figure class="shot" data-shot="21-new-egger" data-alt="New Egger dialog" data-marks="name:1:r:28, colors:2:l:-26, pick:3:l:-26, save:4:r:26">
+    <figcaption><b>Figure 9.1</b> · A new Egger called Work, in Sky, with four Keepers ticked</figcaption>
+  </figure>
+  <ol class="legend">
+    <li><b>1</b><span><b>Egger name</b>, up to 80 characters. The egg beside it previews the color.</span></li>
+    <li><b>2</b><span>Ten colors: Natural, Mint, Sky, Lavender, Pink, Peach, Lemon, Aqua, Coral and Stone.</span></li>
+    <li><b>3</b><span><b>Put Keepers inside</b>: every loose Keeper, with a checkbox.</span></li>
+    <li><b>4</b><span><span class="ui primary">Create Egger</span>.</span></li>
+  </ol>
+
+  <h4>B. By dragging one Keeper onto another</h4>
+  <ol class="steps">
+    <li>Press on a Keeper card and, without letting go, drag it over the <b>middle</b> of another Keeper. The other card lights up and says <b>Drop to make an Egger</b>.</li>
+    <li>Let go. Both Keepers are now inside a new Egger, and CrockyPass asks for its name right away.</li>
+    <li>Type the name, pick a color and click <span class="ui primary">Save</span>.</li>
+  </ol>
+  <div class="pair">
+    <figure class="shot" data-shot="22-drag-merge" data-alt="Dragging Streaming over Wi-Fi router" data-marks="target:1:tl, ghost:2:tr"><figcaption><b>Figure 9.2</b> · Streaming is dragged over Wi-Fi router, which lights up</figcaption></figure>
+    <figure class="shot" data-shot="23-name-egger" data-alt="Name your new Egger dialog" data-marks="name:1:r:52, save:2:b:0:56"><figcaption><b>Figure 9.3</b> · Name your new Egger</figcaption></figure>
+  </div>
+  <p>If you close the dialog without typing a name, the Egger keeps a name such as <i>Egger 02</i>. You can rename it at any time.</p>
+
+  <h3>Opening an Egger</h3>
+  <p>Click an egg. It cracks open and a frosted-glass window lists the Keepers inside. Everything you do with a Keeper on the board, you can do here.</p>
+  <figure class="shot" data-shot="26-egger-open" data-alt="An opened Egger with four Keepers" data-marks="name:1:r:28, logo:2:t:0:-24, close:3:r:30, row:4:l:-22, copyuser:5:l:-26, out:6:r:26, add:7:b:0:28, share:8:b:0:28, brk:9:b:0:28">
+    <figcaption><b>Figure 9.4</b> · The Work Egger, opened</figcaption>
+  </figure>
+  <ol class="legend">
+    <li><b>1</b><span>The Egger's name. Click it to rename the Egger or change its color.</span></li>
+    <li><b>2</b><span>The Egger's image. Click to add or change it; <b>Remove image</b> is at the bottom.</span></li>
+    <li><b>3</b><span>Close the Egger (or press <kbd>Esc</kbd>).</span></li>
+    <li><b>4</b><span>A Keeper. Click it to open it; when you close it you are back in the Egger.</span></li>
+    <li><b>5</b><span>Copy the username <svg class="i"><use href="#i-user"/></svg> or the password <svg class="i"><use href="#i-copy"/></svg>.</span></li>
+    <li><b>6</b><span><svg class="i"><use href="#i-out"/></svg> Take the Keeper out: it goes back to My Keepers.</span></li>
+    <li><b>7</b><span><span class="ui primary">New Keeper</span> adds a Keeper straight into this Egger.</span></li>
+    <li><b>8</b><span><span class="ui">Create Crocky</span>: a file with this Egger only (<a href="#share">Chapter 10</a>).</span></li>
+    <li><b>9</b><span><span class="ui">Break it</span>: undo the group (see below).</span></li>
+  </ol>
+
+  <h3>Putting Keepers in and taking them out</h3>
+  <ul>
+    <li><b>In:</b> drag a loose Keeper and drop it on the egg. The egg lights up while you are over it, and you'll see a message such as <span class="msg">"Gym portal" is now inside Home</span>.</li>
+    <li><b>In, from the start:</b> open the Egger and click <span class="ui primary">New Keeper</span>.</li>
+    <li><b>Out:</b> open the Egger and click <svg class="i"><use href="#i-out"/></svg> on the Keeper's row, or right-click the Keeper and choose <b>Take out of this Egger</b>. The message <span class="msg">"Cloud drive" is back in My Keepers</span> confirms it.</li>
+  </ul>
+  <figure class="shot" data-shot="25-drag-into" data-alt="Dragging Gym portal onto the Home egg" data-marks="target:1:r:14, ghost:2:tr">
+    <figcaption><b>Figure 9.5</b> · Gym portal is carried to the Home egg, which lights up</figcaption>
+  </figure>
+
+  <h3>Rename, color and image</h3>
+  <p>Right-click an egg for everything that can change about it. The same options are inside the opened Egger (Figure 9.4, markers 1 and 2).</p>
+  <figure class="shot" data-shot="27-egger-menu" data-alt="Right-click menu of an Egger">
+    <figcaption><b>Figure 9.6</b> · Right-click an egg</figcaption>
+  </figure>
+  <table>
+    <tr><th style="width:32%">Menu item</th><th>What it does</th></tr>
+    <tr><td>Open</td><td>Opens the Egger, the same as clicking the egg.</td></tr>
+    <tr><td>Rename</td><td>Opens the Egger's name and color.</td></tr>
+    <tr><td>The ten color dots</td><td>Paints the egg at once. The ring marks the current color.</td></tr>
+    <tr><td>Add image · Change image · Remove image</td><td>Gives the Egger its own picture, shown as a small badge on the egg (Figure 5.3, marker 5). The same image formats as Keeper logos are accepted.</td></tr>
+    <tr><td>Create Crocky</td><td>Saves a <code>.crocky</code> file with this Egger and its Keepers.</td></tr>
+    <tr><td style="color:#7c3aed">Break it</td><td>Undoes the group.</td></tr>
+  </table>
+
+  <h3>Changing the order</h3>
+  <p>Drag an egg to the left or right of another egg to move it there. Keepers work the same way: drop a Keeper near the <b>edge</b> of another card to place it before or after it. (Dropping it on the middle makes an Egger.)</p>
+
+  <h3>Breaking an Egger</h3>
+  <div class="lead-art">
+    <img src="assets/break-it.svg" alt="Croc Star in sunglasses, ready to break an egg">
+    <div>
+      <p><b>Press and hold</b> an egg for a little more than half a second, or choose <span class="ui">Break it</span> in the opened Egger or in the right-click menu. CrockyPass asks first:</p>
+      <ul>
+        <li><span class="ui">Nah!</span> leaves the Egger exactly as it was.</li>
+        <li><span class="ui purple">Yes Sir!</span> removes the Egger and sends its Keepers back to My Keepers.</li>
+      </ul>
+      <p style="margin:0">Breaking an Egger never deletes a Keeper: only the group goes away.</p>
+    </div>
+  </div>
+  <figure class="shot" data-shot="28-break-it" data-alt="Break it like The Beatles? dialog" data-marks="no:1:l:-28, yes:2:r:28">
+    <figcaption><b>Figure 9.7</b> · Break it like The Beatles?</figcaption>
+  </figure>
+
+  <h3>Changed your mind? Ctrl + Z</h3>
+  <p>Press <kbd>Ctrl</kbd> + <kbd>Z</kbd> on the board to take back the last thing you organized. A broken Egger comes back in one piece, with its name, color and image.</p>
+  <div class="pair">
+    <figure class="shot" data-shot="29-broken" data-alt="Egger broken message" data-hl="toast"><figcaption><b>Figure 9.8</b> · Home was broken: its Keepers are back in My Keepers</figcaption></figure>
+    <figure class="shot" data-shot="30-undone" data-alt="Undone message" data-hl="toast"><figcaption><b>Figure 9.9</b> · After <kbd>Ctrl</kbd> + <kbd>Z</kbd>, Home is back</figcaption></figure>
+  </div>
+  <table>
+    <tr><th style="width:50%">Ctrl + Z takes back</th><th>Ctrl + Z does not take back</th></tr>
+    <tr>
+      <td style="font-weight:400">Creating or breaking an Egger · moving a Keeper into or out of an Egger · changing the order of Keepers or Eggers. Up to 20 steps, one per press.</td>
+      <td style="font-weight:400">Editing or deleting a Keeper · renaming an Egger, or changing its color or image.</td>
+    </tr>
+  </table>
+  <div class="note">
+    <span class="ico"><svg class="i"><use href="#i-info"/></svg></span>
+    <div><b class="t">Good to know</b>
+    <ul>
+      <li>The steps you can take back are forgotten when you save or delete a Keeper, load a Crocky file, or lock the vault. Then you'll see <span class="msg">Nothing to undo</span>.</li>
+      <li><kbd>Ctrl</kbd> + <kbd>Z</kbd> works on the board, with no Keeper or dialog open. Inside a text field it undoes your typing, as usual.</li>
+      <li>A vault holds up to 500 Eggers.</li>
+    </ul></div>
+  </div>
+
+  <h3>Mouse moves at a glance</h3>
+  <table>
+    <tr><th style="width:46%">You do</th><th>CrockyPass does</th></tr>
+    <tr><td>Click an egg</td><td>Opens the Egger.</td></tr>
+    <tr><td>Press and hold an egg, without moving</td><td>Asks <b>Break it like The Beatles?</b></td></tr>
+    <tr><td>Right-click an egg or a Keeper</td><td>Opens its menu.</td></tr>
+    <tr><td>Drag a Keeper onto the middle of another Keeper</td><td>Makes a new Egger with both.</td></tr>
+    <tr><td>Drag a Keeper onto an egg</td><td>Puts it inside that Egger.</td></tr>
+    <tr><td>Drag a Keeper to the edge of another Keeper</td><td>Moves it before or after that Keeper.</td></tr>
+    <tr><td>Drag an egg next to another egg</td><td>Changes the order of the Eggers.</td></tr>
+    <tr><td>Press <kbd>Esc</kbd> while dragging</td><td>Cancels the drag; nothing moves.</td></tr>
+  </table>
+</section>
+
+<!-- ================================================================ 9 SHARE -->
+<section class="chapter newpage" id="share">
+  <div class="chapter-head">
+    <span class="chapter-num">10</span>
+    <div><span class="eyebrow">Chapter 10</span><h2>Backups and Crocky files</h2></div>
+  </div>
+  <p class="lead">A <code>.crocky</code> file is an encrypted, one-time copy of Keepers. Keep it as a backup, or give it to someone so they can load it into their own CrockyPass. It comes in three sizes.</p>
+
+  <table>
+    <tr><th style="width:22%">You want</th><th>Where to start</th><th style="width:28%">The file holds</th><th style="width:24%">Suggested name</th></tr>
+    <tr><td>Everything</td><td><span class="ui"><svg class="i"><use href="#i-export"/></svg> Create Backup</span> at the top of the board</td><td>All your Keepers and all your Eggers</td><td><i>CrockyPass Backup.crocky</i></td></tr>
+    <tr><td>One Egger</td><td>Right-click the egg → <b>Create Crocky</b>, or <span class="ui">Create Crocky</span> inside the opened Egger</td><td>That Egger (name, color, image) and its Keepers</td><td>The Egger's name</td></tr>
+    <tr><td>One Keeper</td><td>Right-click the Keeper → <b>Create Crocky</b></td><td>That Keeper alone</td><td>The Keeper's name</td></tr>
+  </table>
+  <div class="note">
+    <span class="ico"><svg class="i"><use href="#i-info"/></svg></span>
+    <div><b class="t">The button has a new name</b><p>Until version 1.0.1 the button at the top was called <b>Create Crocky</b>. It is now <span class="ui">Create Backup</span> and does exactly the same: a copy of everything. <b>Create Crocky</b> is now the name for sharing just one Egger or one Keeper.</p></div>
+  </div>
+
+  <h3>Creating a backup</h3>
+  <figure class="shot" data-shot="11-share" data-alt="Create a backup dialog" data-marks="what:1:l:-26, points:2:l:-26, pw:3:l:-60, create:4:l:-26">
+    <figcaption><b>Figure 10.1</b> · Confirm your password to create the file</figcaption>
+  </figure>
+  <ol class="legend">
+    <li><b>1</b><span>What goes into the file: here, all your Keepers and Eggers.</span></li>
+    <li><b>2</b><span>What sharing means: their own login, a one-time copy, send it privately.</span></li>
+    <li><b>3</b><span>Your master password, to confirm it's you.</span></li>
+    <li><b>4</b><span><span class="ui primary">Save .crocky file</span> opens the Save dialog.</span></li>
+  </ol>
+  <ol class="steps">
+    <li>Click <span class="ui"><svg class="i"><use href="#i-export"/></svg> Create Backup</span> at the top of the board.</li>
+    <li>Read the three points in the dialog, then type <b>your master password</b> to confirm it's really you.</li>
+    <li>Click <span class="ui primary">Save .crocky file</span> and choose where to save it. The suggested name is <i>CrockyPass Backup.crocky</i>.</li>
+    <li>When you see <b>Encrypted copy saved</b>, click <span class="ui primary">Done</span>.</li>
+  </ol>
+  <div class="pair">
+    <figure class="shot" data-shot="12-share-wrong" data-alt="That password is not correct" data-hl="error"><figcaption><b>Figure 10.2</b> · A wrong password stops the export</figcaption></figure>
+    <figure class="shot" data-shot="13-share-saved" data-alt="Encrypted copy saved" data-marks="saved:1:tl, done:2:t"><figcaption><b>Figure 10.3</b> · The file was saved</figcaption></figure>
+  </div>
+
+  <h3>A Crocky of one Egger or one Keeper</h3>
+  <p>The steps are the same; only the first line of the dialog changes, so you always know what you are about to hand over.</p>
+  <figure class="shot" data-shot="31-share-egger" data-alt="Create a Crocky file for the Work Egger" data-hl="what">
+    <figcaption><b>Figure 10.4</b> · Sharing only the Work Egger and its 4 Keepers</figcaption>
+  </figure>
+  <ul>
+    <li>The person who loads an Egger's file gets the egg too, with its name, color and image.</li>
+    <li>A Keeper shared on its own arrives loose, in My Keepers, even if yours lives inside an Egger.</li>
+    <li>Your settings and your Instant PIN are never part of any <code>.crocky</code> file.</li>
+    <li>An empty Egger can't be shared: you'll see <span class="msg">This egg is empty: add a Keeper first</span>.</li>
+  </ul>
+
+  <div class="note warn">
+    <span class="ico"><svg class="i"><use href="#i-alert"/></svg></span>
+    <div><b class="t">Treat a Crocky file like a key to its Keepers</b>
+    <p>A Crocky file is unreadable outside CrockyPass, but it carries its own key: <b>anyone who has the file and CrockyPass can load it</b>, without knowing your password. So:</p>
+    <ul>
+      <li>Share the smallest file that does the job: one Keeper or one Egger instead of a full backup.</li>
+      <li>Send it privately: hand over a USB stick, or use a channel only the recipient can open.</li>
+      <li>Delete extra copies (downloads, e-mail attachments) once the other person has loaded it.</li>
+      <li>It's a snapshot. Later changes in your vault are not sent; create a new file to share them.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ================================================================ 10 LOAD -->
+<section class="chapter newpage" id="load">
+  <div class="chapter-head">
+    <span class="chapter-num">11</span>
+    <div><span class="eyebrow">Chapter 11</span><h2>Loading a .crocky file</h2></div>
+  </div>
+  <p class="lead">There are three ways to bring the Keepers of a Crocky file into a vault. In every case they are copied into <i>your</i> vault and protected by <i>your</i> password.</p>
+
+  <h3>A. Inside your vault: Load Crocky</h3>
+  <ol class="steps">
+    <li>Unlock your vault and click <span class="ui"><svg class="i"><use href="#i-import"/></svg> Load Crocky</span>.</li>
+    <li>Pick the <code>.crocky</code> file.</li>
+    <li>New Keepers appear on the board and a message tells you how many were loaded.</li>
+  </ol>
+  <figure class="shot" data-shot="14-load" data-alt="Two Keepers loaded from Team Keepers.crocky" data-marks="load:1:b:0:24, toast:2:l:-28, count:3:r:28" data-hl="toast">
+    <figcaption><b>Figure 11.1</b> · Two Keepers were added from <i>Team Keepers.crocky</i></figcaption>
+  </figure>
+  <p>Loading never creates duplicates. A Keeper that is identical to one you already have is skipped, and the message says so, for example <span class="msg">1 Keeper loaded from CrockyPass Backup.crocky (3 already here)</span>. If everything was already there you'll see <span class="msg">Nothing new: those Keepers are already here</span>.</p>
+  <div class="note">
+    <span class="ico"><svg class="i"><use href="#i-info"/></svg></span>
+    <div><b class="t">Eggers come along</b><p>If the file carries Eggers, the eggs arrive with their Keepers inside, and the message says so: <span class="msg">4 Keepers and 1 Egger loaded from Work.crocky</span>. If you already have an Egger with the same name, the new Keepers go into yours instead of making a second egg. Settings never travel in a file: yours stay as they are.</p></div>
+  </div>
+
+  <h3>B. While creating an account</h3>
+  <p>Someone gave you their Keepers? Start your new vault with them.</p>
+  <ol class="steps">
+    <li>On the sign-in screen, click <span class="ui">Create account</span> and fill in a username and password (<a href="#create">Chapter 4</a>).</li>
+    <li>Click <b>I have a .crocky file</b> and choose the file. The box turns solid and shows how many Keepers will be copied.</li>
+    <li>Click <span class="ui primary">Create account</span>. Your new vault opens with those Keepers, and their Eggers, already inside.</li>
+  </ol>
+  <div class="pair">
+    <figure class="shot" data-shot="17-register-file" data-alt="Create account with a .crocky file chosen" data-marks="file:1:l:-22, clear:2:t" data-hl="file"><figcaption><b>Figure 11.2</b> · File chosen: 6 Keepers will be copied. <b>×</b> removes it.</figcaption></figure>
+    <figure class="shot" data-shot="18-register-file-done" data-alt="New vault with 6 Keepers" data-marks="toast:1:l:-20, count:2:r:16"><figcaption><b>Figure 11.3</b> · The new account starts with the shared Keepers</figcaption></figure>
+  </div>
+
+  <h3>C. From Windows: double-click the file</h3>
+  <p>Crocky files show the hatchling icon in File Explorer. Double-click one and CrockyPass opens it:</p>
+  <ul>
+    <li>If your vault is <b>unlocked</b>, the Keepers are loaded right away.</li>
+    <li>If it is <b>locked</b>, you'll see <span class="msg">Sign in or create an account to load …</span>. The file is loaded as soon as you sign in or create an account.</li>
+  </ul>
+
+  <h3>Files CrockyPass refuses</h3>
+  <table>
+    <tr><th style="width:48%">Message</th><th>Meaning</th></tr>
+    <tr><td><span class="msg err">That is not a CrockyPass share file</span></td><td>The file is something else that was renamed to <code>.crocky</code>.</td></tr>
+    <tr><td><span class="msg err">That file is an account vault, not a share file.</span></td><td>You picked a vault file from the <code>vaults</code> folder. Ask for a file made with <span class="ui">Create Backup</span> or <b>Create Crocky</b>.</td></tr>
+    <tr><td><span class="msg err">The share file is incomplete or damaged</span></td><td>The download or copy was cut short. Ask for the file again.</td></tr>
+    <tr><td><span class="msg err">That share file was made by a newer CrockyPass</span></td><td>Update CrockyPass, then try again.</td></tr>
+  </table>
+</section>
+
+<!-- ================================================================ 12 SETTINGS -->
+<section class="chapter newpage" id="settings">
+  <div class="chapter-head">
+    <span class="chapter-num">12</span>
+    <div><span class="eyebrow">Chapter 12</span><h2>Settings</h2></div>
+  </div>
+  <p class="lead">Settings live behind the name of the app: click <b>CrockyPass</b> in the top left corner of the board, where the Keeper count is. Every change is saved the moment you make it.</p>
+
+  <figure class="shot" data-shot="32-settings" data-alt="The Settings window" data-marks="autolock:1:l:-26, minutes:2:l:-26, syslock:3:l:-26, assistant:4:l:-26, pin:5:l:-26, autostart:6:l:-26, quit:7:l:-22, locknow:8:l:-24, done:9:r:24">
+    <figcaption><b>Figure 12.1</b> · Settings, as they are in a new vault</figcaption>
+  </figure>
+  <ol class="legend">
+    <li><b>1</b><span><b>Lock automatically</b>: on or off.</span></li>
+    <li><b>2</b><span><b>Stay open for</b>: 1 to 40 minutes.</span></li>
+    <li><b>3</b><span><b>Lock when Windows locks or sleeps</b>.</span></li>
+    <li><b>4</b><span><b>Show Crockstar on screen</b> (<a href="#crockstar">Chapter 13</a>).</span></li>
+    <li><b>5</b><span><b>Instant PIN</b>: the 4 digits for Crockstar.</span></li>
+    <li><b>6</b><span><b>Start with Windows</b>.</span></li>
+    <li><b>7</b><span><b>Quit CrockyPass</b>: close the app completely.</span></li>
+    <li><b>8</b><span><span class="ui">Lock now</span>: the same as the Lock button.</span></li>
+    <li><b>9</b><span><span class="ui primary">Done</span> closes Settings.</span></li>
+  </ol>
+
+  <h3>Auto-lock</h3>
+  <table>
+    <tr><th style="width:36%">Setting</th><th style="width:20%">New vault</th><th>What it does</th></tr>
+    <tr><td>Lock automatically</td><td>On</td><td>Locks the vault after a while without a click, key press or scroll in CrockyPass. Switch it off and CrockyPass stays open until you lock it yourself; the line under the switch always says which.</td></tr>
+    <tr><td>Stay open for</td><td>10 minutes</td><td>How long that while is. Drag the slider anywhere from 1 minute to the maximum of 40 minutes.</td></tr>
+    <tr><td>Lock when Windows locks or sleeps</td><td>On</td><td>Locks the vault when you press <kbd>Win</kbd> + <kbd>L</kbd> or the computer goes to sleep. Recommended.</td></tr>
+  </table>
+  <div class="note warn">
+    <span class="ico"><svg class="i"><use href="#i-alert"/></svg></span>
+    <div><b class="t">If you switch auto-lock off</b><p>Your vault then stays open for as long as CrockyPass is running. Lock it yourself with <span class="ui">Lock</span> or <kbd>Ctrl</kbd> + <kbd>L</kbd> before you leave your desk, and keep <b>Lock when Windows locks or sleeps</b> switched on.</p></div>
+  </div>
+
+  <h3>Lock now and Quit CrockyPass</h3>
+  <ul>
+    <li><span class="ui">Lock now</span> locks the vault and takes you to the sign-in screen, like the <span class="ui">Lock</span> button on the board.</li>
+    <li><b style="color:var(--danger)">Quit CrockyPass</b> closes the application completely: the vault is locked, the key is wiped from memory, the clipboard is cleared and the Crockstar Assistant leaves the screen. The next time, you sign in with your master password.</li>
+  </ul>
+
+  <h3>Start with Windows</h3>
+  <p>Off in a new installation. Switch it on and CrockyPass starts by itself every time you sign in to Windows. With the Crockstar Assistant on, it starts quietly: only the croc appears, and CrockyPass waits in the tray for your sign-in. This setting belongs to your Windows user.</p>
+
+  <p><b>Each account has its own settings.</b> Auto-lock, the Instant PIN and the Crockstar switch are saved inside your encrypted vault. They never leave in a <code>.crocky</code> file, and a vault that comes from version 1.0.1 starts with the settings of a new vault.</p>
+</section>
+
+<!-- ================================================================ 13 CROCKSTAR -->
+<section class="chapter newpage" id="crockstar">
+  <div class="chapter-head">
+    <span class="chapter-num">13</span>
+    <div><span class="eyebrow">Chapter 13</span><h2>Crockstar Assistant and the Instant PIN</h2></div>
+  </div>
+  <div class="lead-art small">
+    <img src="assets/screens/40-crockstar-face.png" alt="The Crockstar face that floats on the screen">
+    <p class="lead">Crockstar is Croc Star's face floating on your screen, above every other window, even while you work in another program. Click it, type your 4-digit Instant PIN and find a password without opening the CrockyPass window.</p>
+  </div>
+
+  <h3>Turning Crockstar on</h3>
+  <ol class="steps">
+    <li>Sign in and open <b>Settings</b>: click <b>CrockyPass</b> in the top left corner.</li>
+    <li>Under <b>Instant PIN</b>, type the 4 digits you want and click <span class="ui">Set PIN</span>. You'll see <span class="msg">Instant PIN saved</span>.</li>
+    <li>Switch on <b>Show Crockstar on screen</b>. The croc appears near the bottom right corner of your screen, with the message <span class="msg">Crockstar is on your screen. Click the croc and type your PIN</span>.</li>
+  </ol>
+  <figure class="shot" data-shot="33-settings-pin" data-alt="Settings with the Instant PIN set and Crockstar on" data-marks="pin:1:l:-32, assistant:2:l:-32" data-hl="assistant, pin">
+    <figcaption><b>Figure 13.1</b> · The PIN is set and Crockstar is on</figcaption>
+  </figure>
+  <p>If you flip the switch before choosing a PIN, CrockyPass asks for it first (<span class="msg">Choose your 4-digit Instant PIN first</span>) and turns Crockstar on as soon as the PIN is saved.</p>
+
+  <h3>Finding a password</h3>
+  <ol class="steps">
+    <li><b>Click the croc.</b> A small panel opens next to it.</li>
+    <li><b>Type your Instant PIN</b> on the keypad, or with the number keys.</li>
+    <li><b>Search or browse.</b> All your Keepers are listed, without their passwords. Type part of a name or of an email to narrow the list.</li>
+    <li><b>Click a Keeper.</b> Its username and password appear in clear text, each with a copy button.</li>
+    <li><b>Copy and paste</b> where you need it. The clipboard clears in 30 seconds.</li>
+    <li><b>Click the croc again</b>, or <b>×</b>, to close the panel.</li>
+  </ol>
+  <div class="floats">
+    <figure><img src="assets/screens/41-crockstar-pin.png" alt="Instant PIN keypad"><figcaption><b>Figure 13.2</b> · Type your 4 digits</figcaption></figure>
+    <figure><img src="assets/screens/43-crockstar-list.png" alt="All Keepers listed"><figcaption><b>Figure 13.3</b> · All Keepers, with the Egger each one is in</figcaption></figure>
+    <figure><img src="assets/screens/44-crockstar-search.png" alt="Search results for crocstar"><figcaption><b>Figure 13.4</b> · Typing <i>crocstar</i> leaves the four that match</figcaption></figure>
+  </div>
+  <div class="floats">
+    <figure><img src="assets/screens/45-crockstar-password.png" alt="A Keeper opened with its password in clear text"><figcaption><b>Figure 13.5</b> · Click a match: username and password, ready to copy</figcaption></figure>
+    <figure><img src="assets/screens/46-crockstar-groups.png" alt="Show groups lists the Eggers"><figcaption><b>Figure 13.6</b> · <b>Show groups</b> lists your Eggers</figcaption></figure>
+    <figure><img src="assets/screens/47-crockstar-group-open.png" alt="The Keepers of the Work Egger"><figcaption><b>Figure 13.7</b> · Click an Egger to see only its Keepers</figcaption></figure>
+  </div>
+
+  <h3>How the search works</h3>
+  <ul>
+    <li>You don't need the whole word. Typing <i>admin4</i> finds <i>admin4@example.com</i>; typing <i>bank</i> finds every Keeper with "bank" in its name.</li>
+    <li>The search looks at the Keeper's <b>name</b>, its <b>username or email</b>, and the <b>name of its Egger</b>. Capital letters don't matter. Passwords and notes are not searched.</li>
+    <li><b>All Keepers</b> shows everything; <b>Show groups</b> shows your Eggers, and a click on one shows only its Keepers.</li>
+    <li>Press <kbd>Enter</kbd> in the search box to open the first match, and <kbd>Esc</kbd> to close the panel.</li>
+    <li>With a very long list you'll see <span class="msg">Showing 80 of 132. Keep typing to narrow it down</span>.</li>
+  </ul>
+
+  <h3>Moving the croc</h3>
+  <p>Press on the croc and drag it anywhere on the screen; CrockyPass remembers the spot. The panel opens toward the side where there is room, so the croc can live in any corner.</p>
+
+  <h3>The rules of the Instant PIN</h3>
+  <table>
+    <tr><th style="width:40%">Rule</th><th>Why</th></tr>
+    <tr><td>The PIN is asked every time the panel opens.</td><td>Closing the panel forgets everything it showed.</td></tr>
+    <tr><td>The panel closes by itself after 90 seconds without use.</td><td>So a password is never left on screen.</td></tr>
+    <tr><td>Five wrong PINs lock Crockstar.</td><td>It stays locked until you sign in to CrockyPass with your master password.</td></tr>
+    <tr><td>The PIN works only after you have signed in once with your master password.</td><td>The PIN is a shortcut. Your vault is still opened by the master password, and nothing that could open it is ever written to disk.</td></tr>
+    <tr><td>Quitting CrockyPass or restarting the computer asks for the master password again.</td><td>The key lives only in memory, and it is gone when the application closes.</td></tr>
+  </table>
+  <div class="floats two">
+    <figure><img src="assets/screens/42-crockstar-wrong-pin.png" alt="Wrong PIN. 4 tries left"><figcaption><b>Figure 13.8</b> · A wrong PIN, and the tries that are left</figcaption></figure>
+    <figure><img src="assets/screens/48-crockstar-blocked.png" alt="Crockstar is locked"><figcaption><b>Figure 13.9</b> · After five wrong PINs</figcaption></figure>
+  </div>
+
+  <div class="keep">
+  <h3>While Crockstar is on, "Lock" means something different</h3>
+  <p>Crockstar can only find passwords while CrockyPass keeps your vault's key in memory. So, with Crockstar on:</p>
+  <table>
+    <tr><th style="width:44%">You do</th><th>What happens</th></tr>
+    <tr><td>Click <span class="ui">Lock</span>, press <kbd>Ctrl</kbd> + <kbd>L</kbd>, or auto-lock runs</td><td>The CrockyPass window locks and asks for the master password. <b>Crockstar still opens with the PIN.</b></td></tr>
+    <tr><td>Lock Windows, or the computer sleeps</td><td>The Crockstar panel closes and the window locks (unless you switched that off in Settings). Crockstar asks for the PIN again when you are back.</td></tr>
+    <tr><td>Close the window with <b>×</b></td><td>CrockyPass keeps running in the notification area (the tray), and the croc stays on screen.</td></tr>
+    <tr><td>Right-click the tray icon → <b>Lock everything</b></td><td>The key is wiped. Crockstar stops working until you sign in with the master password.</td></tr>
+    <tr><td>Tray icon → <b>Quit CrockyPass</b>, or Settings → <b>Quit CrockyPass</b></td><td>The application closes completely and the croc leaves the screen.</td></tr>
+  </table>
+  </div>
+  <p>The tray icon also has <b>Open CrockyPass</b>, which brings the window back. When Crockstar needs your master password, clicking the croc opens the sign-in screen instead of the PIN pad.</p>
+
+  <div class="note warn">
+    <span class="ico"><svg class="i"><use href="#i-alert"/></svg></span>
+    <div><b class="t">A PIN is convenient, not strong</b>
+    <ul>
+      <li>Four digits are far easier to guess than your master password. The limit of five tries is what protects them.</li>
+      <li>While Crockstar is on, anyone who sits at your unlocked Windows session and knows the PIN can see your passwords. Use it only on a computer that only you use, and lock Windows when you walk away.</li>
+      <li>Before you hand the computer to someone else, use <b>Lock everything</b> or <b>Quit CrockyPass</b>.</li>
+      <li>In the installed application, the Crockstar window is hidden from screenshots and screen sharing, like the main window.</li>
+    </ul></div>
+  </div>
+
+  <div class="keep">
+  <h3>Changing or removing the PIN, and turning Crockstar off</h3>
+  <ul>
+    <li><b>Change it:</b> in Settings, type 4 new digits and click <span class="ui">Change PIN</span>. You don't need the old one, because you are already signed in with your master password. This is also what to do if you forget the PIN.</li>
+    <li><b>Remove it:</b> click <b>Remove</b> next to the PIN. Crockstar is switched off too: <span class="msg">Instant PIN removed. Crockstar is off</span>.</li>
+    <li><b>Just hide the croc:</b> switch off <b>Show Crockstar on screen</b>. The PIN is kept for the next time.</li>
+  </ul>
+  </div>
+</section>
+
+<!-- ================================================================ 11 LOCK -->
+<section class="chapter newpage" id="lock">
+  <div class="chapter-head">
+    <span class="chapter-num">14</span>
+    <div><span class="eyebrow">Chapter 14</span><h2>Locking and staying safe</h2></div>
+  </div>
+  <p class="lead">When your vault is locked you are back at the sign-in screen and no Keeper is left on screen. Unless the Crockstar Assistant is on, the key is wiped from memory too.</p>
+  <figure class="shot" data-shot="15-locked" data-alt="Locked because your computer was locked" data-marks="toast:1:l:-28" data-hl="toast">
+    <figcaption><b>Figure 14.1</b> · Locking Windows also locks CrockyPass</figcaption>
+  </figure>
+
+  <h3>CrockyPass locks when…</h3>
+  <table>
+    <tr><th style="width:42%">Event</th><th>What you see</th></tr>
+    <tr><td>You click <span class="ui">Lock</span>, press <kbd>Ctrl</kbd> + <kbd>L</kbd>, or choose <span class="ui">Lock now</span> in Settings</td><td>The sign-in screen.</td></tr>
+    <tr><td>The time you chose passes without a click, key press or scroll in CrockyPass (10 minutes, unless you changed it)</td><td><span class="msg">Locked after 10 minutes of inactivity</span></td></tr>
+    <tr><td>You lock Windows (<kbd>Win</kbd> + <kbd>L</kbd>) or the computer goes to sleep</td><td><span class="msg">Locked because your computer was locked</span></td></tr>
+    <tr><td>You choose <b>Lock everything</b> on the tray icon</td><td><span class="msg">CrockyPass is locked</span></td></tr>
+    <tr><td>You close or quit CrockyPass</td><td>The vault is locked and the clipboard is cleared.</td></tr>
+  </table>
+  <p>The first three follow your choices in <a href="#settings">Settings</a>: auto-lock can wait up to 40 minutes or be switched off, and locking with Windows can be switched off as well.</p>
+  <div class="note">
+    <span class="ico"><svg class="i"><use href="#i-info"/></svg></span>
+    <div><b class="t">With the Crockstar Assistant on</b><p>Locking closes the CrockyPass window, but Crockstar still opens with your Instant PIN, and closing the window with <b>×</b> leaves CrockyPass running in the tray. To lock everything, right-click the tray icon and choose <b>Lock everything</b>, or quit CrockyPass. The details are in <a href="#crockstar">Chapter 13</a>.</p></div>
+  </div>
+
+  <h3>Built-in protections</h3>
+  <div class="cards two">
+    <div class="card"><span class="k"><svg class="i"><use href="#i-eye"/></svg></span><h4>Hidden from screen capture</h4><p>The installed app asks Windows to keep its windows out of screenshots, recordings and screen sharing. Viewers see a black window, so you can share your screen without exposing passwords.</p></div>
+    <div class="card"><span class="k"><svg class="i"><use href="#i-shield"/></svg></span><h4>Offline by design</h4><p>Every network request is blocked inside the app. CrockyPass can't upload anything, even by mistake.</p></div>
+    <div class="card"><span class="k"><svg class="i"><use href="#i-key"/></svg></span><h4>Slow to guess</h4><p>Each password attempt takes real time and memory, and repeated failures wait longer and longer.</p></div>
+    <div class="card"><span class="k"><svg class="i"><use href="#i-file"/></svg></span><h4>Safe saving</h4><p>Every change is encrypted, checked and written in a single step, so a crash or power cut can't leave a half-written vault.</p></div>
+  </div>
+
+  <h3>Good habits</h3>
+  <ul>
+    <li>Use a master password you use nowhere else.</li>
+    <li>Lock CrockyPass (<kbd>Ctrl</kbd> + <kbd>L</kbd>) whenever you leave your desk, and lock Windows too.</li>
+    <li>Keep Windows itself protected with a password or Windows Hello.</li>
+    <li>Leave auto-lock on. If you raise the time, raise it only as far as you need.</li>
+    <li>Use the Crockstar Assistant only on a computer that only you use.</li>
+    <li>Make a fresh backup now and then and keep it somewhere safe.</li>
+  </ul>
+</section>
+
+<!-- ================================================================ 12 KEYS -->
+<section class="chapter newpage" id="keys">
+  <div class="chapter-head">
+    <span class="chapter-num">15</span>
+    <div><span class="eyebrow">Chapter 15</span><h2>Keyboard and mouse shortcuts</h2></div>
+  </div>
+  <h3>Keyboard</h3>
+  <table>
+    <tr><th style="width:34%">Keys</th><th>Action</th><th style="width:30%">Where</th></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>N</kbd></td><td>New Keeper</td><td>The board</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Save the Keeper</td><td>Keeper panel</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Take back the last thing you organized</td><td>The board</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>L</kbd></td><td>Lock the vault</td><td>Anywhere while unlocked</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Cancel a drag, or close the open menu, dialog or Keeper panel</td><td>Everywhere</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>Unlock, create account or confirm the form</td><td>Sign-in screen and dialogs</td></tr>
+    <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></td><td>Move between fields and buttons</td><td>Everywhere</td></tr>
+    <tr><td><kbd>Enter</kbd> or <kbd>Space</kbd></td><td>Open the selected Keeper or Egger</td><td>The board</td></tr>
+    <tr><td><kbd>0</kbd> to <kbd>9</kbd></td><td>Type the Instant PIN</td><td>Crockstar</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>V</kbd></td><td>Paste a copied username or password</td><td>Any other app</td></tr>
+  </table>
+  <h3>Mouse</h3>
+  <table>
+    <tr><th style="width:44%">Action</th><th>Result</th></tr>
+    <tr><td>Click <b>CrockyPass</b>, top left</td><td>Settings</td></tr>
+    <tr><td>Click a Keeper or an egg</td><td>Opens it</td></tr>
+    <tr><td>Right-click a Keeper or an egg</td><td>Its menu</td></tr>
+    <tr><td>Press and hold an egg</td><td>Break it like The Beatles?</td></tr>
+    <tr><td>Drag a Keeper onto a Keeper, or onto an egg</td><td>A new Egger, or into that Egger</td></tr>
+    <tr><td>Click a section heading</td><td>Folds or unfolds My Eggers or My Keepers</td></tr>
+    <tr><td>Click the floating croc</td><td>Opens or closes Crockstar</td></tr>
+  </table>
+</section>
+
+<!-- ================================================================ 13 DATA -->
+<section class="chapter newpage" id="data">
+  <div class="chapter-head">
+    <span class="chapter-num">16</span>
+    <div><span class="eyebrow">Chapter 16</span><h2>Your data and backups</h2></div>
+  </div>
+  <h3>Where your vault lives</h3>
+  <p>Each vault is one encrypted file in:</p>
+  <p><code>%APPDATA%\crockypass\vaults\</code></p>
+  <p>The file names are long codes derived from the username, so even the folder listing doesn't reveal who has a vault. Several people can have their own vaults on the same Windows account; each one only opens with its own username and password. Your Keepers, your Eggers, your settings and your Instant PIN (as a protected hash) are all inside that one file.</p>
+  <p>Next to the <code>vaults</code> folder, the file <code>prefs.json</code> remembers two things that are not secret: whether the Crockstar Assistant is on, and where the croc sits on your screen.</p>
+
+  <h3>Backing up</h3>
+  <table>
+    <tr><th style="width:30%">Method</th><th>How</th><th style="width:30%">Restore</th></tr>
+    <tr><td>Backup file (recommended)</td><td><span class="ui">Create Backup</span> → save to a USB drive or another safe place.</td><td><span class="ui">Load Crocky</span> into any vault, or start a new account with it.</td></tr>
+    <tr><td>Copy the vaults folder</td><td>Quit CrockyPass and copy the <code>vaults</code> folder.</td><td>Put the files back in the same folder and sign in with the same username and password.</td></tr>
+  </table>
+  <div class="note warn">
+    <span class="ico"><svg class="i"><use href="#i-alert"/></svg></span>
+    <div><p style="margin:0">A copied vault file still needs its master password. A backup made with Create Backup does not, so store it at least as carefully as a paper list of passwords.</p></div>
+  </div>
+
+  <h3>Moving to a new computer</h3>
+  <ol class="steps">
+    <li>On the old computer, click <span class="ui">Create Backup</span> and save the file to a USB drive.</li>
+    <li>Install CrockyPass on the new computer.</li>
+    <li>Choose <span class="ui">Create account</span>, click <b>I have a .crocky file</b>, pick the file and create the account.</li>
+    <li>Check that all Keepers and Eggers are there, then delete the backup file from the USB drive.</li>
+    <li>Set your auto-lock time and your Instant PIN again: settings do not travel in the file.</li>
+  </ol>
+</section>
+
+<!-- ================================================================ 14 TROUBLE -->
+<section class="chapter newpage" id="trouble">
+  <div class="chapter-head">
+    <span class="chapter-num">17</span>
+    <div><span class="eyebrow">Chapter 17</span><h2>Troubleshooting and FAQ</h2></div>
+  </div>
+
+  <h3>Messages and what to do</h3>
+  <table class="long">
+    <tr><th style="width:44%">Message</th><th>What to do</th></tr>
+    <tr><td><span class="msg err">Wrong username or password</span></td><td>Check Caps Lock and use the eye button to see what you typed. Usernames ignore capital letters; passwords don't.</td></tr>
+    <tr><td><span class="msg err">That password is not correct.</span></td><td>Shown when you create a backup or a Crocky file: type the master password of the vault that is open.</td></tr>
+    <tr><td><span class="msg err">Could not save. Your change was not stored</span></td><td>Your last change was undone. Check that the disk isn't full or read-only, then try again.</td></tr>
+    <tr><td><span class="msg err">Please choose an image file</span></td><td>Logos and Egger images must be images (PNG, JPEG, WebP, GIF, SVG, ICO, BMP) up to 25 MB.</td></tr>
+    <tr><td><span class="msg err">That image is too large</span> / <span class="msg err">could not be read</span></td><td>Try a simpler or smaller image, such as a PNG screenshot of the logo.</td></tr>
+    <tr><td><span class="msg">Add a Keeper first, then you can create a backup</span></td><td>An empty vault has nothing to back up.</td></tr>
+    <tr><td><span class="msg">This egg is empty: add a Keeper first</span></td><td>An Egger needs at least one Keeper before it can be shared.</td></tr>
+    <tr><td><span class="msg">Nothing to undo</span></td><td><kbd>Ctrl</kbd> + <kbd>Z</kbd> has no organizing step left to take back (<a href="#eggers">Chapter 9</a>).</td></tr>
+    <tr><td><span class="msg">Choose your 4-digit Instant PIN first</span></td><td>Crockstar needs a PIN: type 4 digits in Settings and click Set PIN.</td></tr>
+    <tr><td><span class="msg err">The PIN is 4 digits</span></td><td>Type exactly four numbers, no letters.</td></tr>
+    <tr><td><span class="msg err">Wrong PIN. 2 tries left</span></td><td>Type the PIN again, carefully. After five wrong PINs Crockstar locks.</td></tr>
+    <tr><td><b>Crockstar is locked</b> · Too many wrong PINs</td><td>Click <b>Open CrockyPass</b> and sign in with your master password. Crockstar works again at once.</td></tr>
+    <tr><td><span class="msg err">This vault was made by a newer CrockyPass. Please update the app.</span></td><td>Install the latest CrockyPass update.</td></tr>
+    <tr><td><span class="msg err">Vault file is damaged</span></td><td>Restore the vault from a copy, or load your latest backup into a new account.</td></tr>
+    <tr><td><span class="msg">Your vault was locked</span> / <span class="msg">CrockyPass is locked</span></td><td>The vault locked while you were working. Sign in again and repeat the last step.</td></tr>
+  </table>
+
+  <h3>Frequently asked questions</h3>
+  <h4>I forgot my master password. Can it be reset?</h4>
+  <p>No. That is the price of real encryption: the password is the only key. The Instant PIN can't replace it. If someone you trust has a backup you made earlier, you can start a new account from it.</p>
+  <h4>I forgot my Instant PIN.</h4>
+  <p>Sign in with your master password, open Settings and type 4 new digits. The old PIN is not needed.</p>
+  <h4>Where did the Create Crocky button go?</h4>
+  <p>It is now <span class="ui">Create Backup</span>, in the same place, and it does the same. <b>Create Crocky</b> moved to the right-click menu of each Egger and each Keeper, to share just that one.</p>
+  <h4>I closed CrockyPass but it is still running.</h4>
+  <p>That happens while the Crockstar Assistant is on: closing the window keeps CrockyPass in the tray so the croc keeps working. To close it completely, choose <b>Quit CrockyPass</b> in Settings or on the tray icon.</p>
+  <h4>I click the croc and it opens the sign-in screen instead of the PIN pad.</h4>
+  <p>CrockyPass was just started, or everything was locked. Sign in once with your master password; after that the PIN works.</p>
+  <h4>The croc is gone.</h4>
+  <p>Crockstar only shows while CrockyPass is running. Open CrockyPass, or switch on <b>Start with Windows</b> in Settings so it is there after every restart.</p>
+  <h4>I broke an Egger by mistake.</h4>
+  <p>Press <kbd>Ctrl</kbd> + <kbd>Z</kbd> right away. No Keeper was deleted in any case: they are all in My Keepers.</p>
+  <h4>Can I use CrockyPass on two computers?</h4>
+  <p>Yes, but they don't sync. Copy your Keepers with a backup whenever you want the other computer to catch up; Load Crocky only adds what is missing.</p>
+  <h4>Is my data in the cloud?</h4>
+  <p>No. CrockyPass can't connect to the internet. Your vault stays in <code>%APPDATA%\crockypass\vaults</code> unless you copy it yourself.</p>
+  <h4>Why is CrockyPass black when I share my screen?</h4>
+  <p>On purpose. The installed app hides its windows from screenshots, recordings and screen-sharing tools so nobody watching can see your passwords.</p>
+  <h4>Can two people share one computer?</h4>
+  <p>Yes. Each person creates their own account on the sign-in screen. Every vault is a separate encrypted file with its own password, its own settings and its own Instant PIN. Crockstar belongs to whoever signed in last.</p>
+  <h4>If I edit a Keeper after sharing, does the other person get the change?</h4>
+  <p>No. A Crocky file is a snapshot. Create and send a new one; when they load it, only the new or changed Keepers are added.</p>
+</section>
+
+<!-- ================================================================ 15 SPECS -->
+<section class="chapter newpage" id="specs">
+  <div class="chapter-head">
+    <span class="chapter-num">18</span>
+    <div><span class="eyebrow">Chapter 18</span><h2>Technical specifications</h2></div>
+  </div>
+  <p class="lead">For administrators and the curious. You don't need any of this to use CrockyPass.</p>
+  <table class="kv long">
+    <tr><td>Vault encryption</td><td>ChaCha20-Poly1305 (256-bit key, random 96-bit nonce per save); the file header is authenticated too, so no byte can be changed unnoticed</td></tr>
+    <tr><td>Key derivation</td><td>scrypt, N = 2<sup>17</sup>, r = 8, p = 1 (about 128 MB of memory per guess), 256-bit random salt combined with the username</td></tr>
+    <tr><td>Key storage</td><td>Never on disk. The key exists only in memory while the vault is open and is wiped when it locks. With the Crockstar Assistant on, it stays in the main process memory until Lock everything, Quit or a restart</td></tr>
+    <tr><td>Instant PIN</td><td>4 digits, kept as a salted scrypt hash (N = 2<sup>15</sup>, r = 8, p = 1) inside the encrypted vault and nowhere else; the window never receives the hash. 5 attempts, then the master password is required</td></tr>
+    <tr><td>Crockstar Assistant</td><td>Separate always-on-top window with its own restricted channel; decrypted data is read only after the PIN and dropped when the panel closes; panel closes after 90 seconds idle; lists up to 80 matches</td></tr>
+    <tr><td>Saving</td><td>Compressed, encrypted, decrypted again to verify, then written atomically (temporary file + rename)</td></tr>
+    <tr><td>Vault contents</td><td>Up to 2,000 Keepers and 500 Eggers, plus the settings of that account</td></tr>
+    <tr><td>Crocky (share) file</td><td>ChaCha20-Poly1305 with a key derived (HKDF-SHA-512) from a random 256-bit secret stored in the file; one-time copy, no password; holds Keepers and Eggers, never settings</td></tr>
+    <tr><td>Vault location</td><td><code>%APPDATA%\crockypass\vaults\&lt;hash&gt;.crocky</code></td></tr>
+    <tr><td>Preferences</td><td><code>%APPDATA%\crockypass\prefs.json</code>: Crockstar on or off and its position. No secrets</td></tr>
+    <tr><td>Sign-in protection</td><td>Same work for unknown usernames; increasing delay after 3 failed attempts (max. 8 s)</td></tr>
+    <tr><td>Auto-lock</td><td>After 1 to 40 minutes of inactivity (10 by default; can be switched off), on Windows lock and sleep (can be switched off), and on exit</td></tr>
+    <tr><td>Undo</td><td>Up to 20 organizing steps per session, kept in memory only</td></tr>
+    <tr><td>Clipboard</td><td>Cleared 30 seconds after copying, and on exit, if it still holds the copied value</td></tr>
+    <tr><td>Network</td><td>All requests blocked; permission requests denied</td></tr>
+    <tr><td>Windows</td><td>Excluded from screen capture in the installed app; sandboxed renderers with a strict Content Security Policy</td></tr>
+    <tr><td>Start with Windows</td><td>Optional per-user login item; off by default</td></tr>
+    <tr><td>Runtime</td><td>Electron 45, Windows x64, per-user NSIS installer</td></tr>
+  </table>
+</section>
+
+<!-- ================================================================ 16 HISTORY -->
+<section class="chapter newpage" id="history">
+  <div class="chapter-head">
+    <span class="chapter-num">19</span>
+    <div><span class="eyebrow">Chapter 19</span><h2>Version history</h2></div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Version</th><th>Changes</th></tr>
+    <tr><td>1.1.0 <span class="muted" style="font-weight:500">(current)</span></td><td>Eggers: groups of Keepers with drag and drop, colors, images, Break it and Ctrl + Z. Settings behind the CrockyPass name: auto-lock from 1 to 40 minutes or off, Lock now, Quit, Start with Windows. Crockstar Assistant with the 4-digit Instant PIN. Create Backup replaces the Create Crocky button; one Egger or one Keeper can be shared on its own. The + button offers Keeper or Group. Right-click menus. Fixed: a copied username or password is now reliably cleared from the clipboard after 30 seconds.</td></tr>
+    <tr><td>1.0.1</td><td>Vault encryption moved to ChaCha20-Poly1305, with automatic, backed-up conversion of 1.0.0 vaults on first sign-in. New <code>CrockyPass-Update</code> installer that backs up vaults before updating. Crocky files open from Windows with a double-click.</td></tr>
+    <tr><td>1.0.0</td><td>First release: local encrypted vault (Blowfish-448 + HMAC-SHA-512), Keepers with logos and notes, Create Crocky and Load Crocky.</td></tr>
+  </table>
+
+  <div class="endpage">
+    <img src="assets/croc.svg" alt="Croc Star">
+    <div>
+      <h3>CrockyPass 1.1.0</h3>
+      <p>Created by <b>Dr. Enrique Bancalari</b>.</p>
+      <p>Croc Star is the guardian of CrockyPass. Secure, invisible and hard to get.</p>
+      <p class="muted" style="color:#0b4a25;opacity:.75;margin:0">User's Manual · December 2026 edition · © 2026 Dr. Enrique Bancalari</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="assets/screens/boxes.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>
