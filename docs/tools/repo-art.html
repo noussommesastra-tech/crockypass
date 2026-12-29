@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CrockyPass repository artwork</title>
+<!-- Rendered to PNG by make-repo-art.js. Open with ?art=banner, ?art=social or ?art=release. -->
+<style>
+  :root {
+    --ink: #0c2f1a; --forest: #073d1d; --green-dark: #0a5a2c; --lime: #d6f56b;
+    --display: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+    --text: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: transparent; }
+  .art { position: relative; overflow: hidden; display: none; font-family: var(--text); }
+  .art.on { display: block; }
+
+  /* ---- Swamp Glow artwork: banner and social preview ---- */
+  .glow { background: linear-gradient(158deg, #a8ffcd 0%, #7fffb6 34%, #4fe391 70%, #2fc873 100%); color: var(--forest); }
+  .glow::before, .glow::after { content: ''; position: absolute; border-radius: 50%; pointer-events: none; }
+  .glow::before { width: 720px; height: 720px; left: -260px; top: -380px; background: radial-gradient(circle, rgba(255,255,255,.75), rgba(255,255,255,0) 68%); }
+  .glow::after { width: 640px; height: 640px; right: -180px; bottom: -330px; background: radial-gradient(circle, rgba(214,245,107,.75), rgba(214,245,107,0) 68%); }
+  .glow > * { position: relative; z-index: 1; }
+  .lockup { display: inline-flex; align-items: center; gap: 16px; }
+  .lockup img { width: 64px; height: 64px; border-radius: 19px; box-shadow: 0 8px 20px rgba(7,61,29,.2); }
+  .lockup span { font-family: var(--display); font-size: 30px; font-weight: 700; letter-spacing: -.5px; }
+  .glow h1 { margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: -2px; line-height: 1.02; }
+  .glow p { margin: 0; color: var(--green-dark); font-weight: 500; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { font-size: 14px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.62); }
+  .croc { position: absolute; z-index: 1; filter: drop-shadow(0 24px 28px rgba(7,61,29,.22)); }
+
+  #banner { width: 1280px; height: 420px; border-radius: 34px; }
+  #banner .copy { position: absolute; left: 64px; top: 50px; width: 760px; display: flex; flex-direction: column; gap: 22px; }
+  #banner h1 { font-size: 62px; }
+  #banner p { font-size: 21px; line-height: 1.4; max-width: 640px; }
+  #banner .croc { right: 78px; bottom: -6px; height: 404px; }
+
+  #social { width: 1280px; height: 640px; }
+  #social .copy { position: absolute; left: 84px; top: 84px; width: 720px; display: flex; flex-direction: column; gap: 30px; }
+  #social h1 { font-size: 78px; }
+  #social p { font-size: 26px; line-height: 1.4; }
+  #social .croc { right: 70px; bottom: 6px; height: 560px; }
+
+  /* ---- Stage Purple artwork: the 1.1.0 announcement ---- */
+  #release { width: 1280px; height: 640px; border-radius: 34px; color: #fff;
+    background: radial-gradient(120% 90% at 50% 100%, #6d28d9 0%, #3b0f78 48%, #1c0638 100%); }
+  .light { position: absolute; top: -40%; width: 190px; height: 190%; transform-origin: 50% 0; filter: blur(22px); mix-blend-mode: screen;
+    background: linear-gradient(180deg, rgba(216,180,254,.85), rgba(192,132,252,0)); }
+  .light.a { left: 50%; transform: rotate(14deg); }
+  .light.b { left: 68%; width: 230px; transform: rotate(-6deg); background: linear-gradient(180deg, rgba(240,171,252,.8), rgba(232,121,249,0)); }
+  .light.c { left: 86%; transform: rotate(-20deg); }
+  .light.d { left: 8%; width: 150px; transform: rotate(-24deg); opacity: .55; }
+  #release .floor { position: absolute; left: 50%; right: -6%; bottom: -70px; height: 190px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(216,180,254,.5), rgba(216,180,254,0)); }
+  #release .star { position: absolute; right: 96px; bottom: 34px; height: 548px;
+    filter: drop-shadow(0 0 34px rgba(216,180,254,.75)) drop-shadow(0 16px 18px rgba(0,0,0,.4)); transform: rotate(2deg); }
+  #release .copy { position: absolute; left: 76px; top: 64px; width: 660px; display: flex; flex-direction: column; gap: 22px; }
+  #release .lockup span { color: #fff; }
+  #release .lockup img { box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  #release .ver { align-self: flex-start; margin-top: 26px; font-family: var(--display); font-size: 40px; font-weight: 700; letter-spacing: -1px;
+    padding: 6px 26px 10px; border-radius: 999px; color: #fff;
+    background: linear-gradient(135deg, #a855f7 0%, #7c3aed 55%, #5b21b6 100%);
+    box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 10px 28px rgba(124,58,237,.55); }
+  #release h1 { margin: 0; font-family: var(--display); font-size: 132px; font-weight: 700; letter-spacing: -5px; line-height: .95;
+    text-shadow: 0 6px 30px rgba(28,6,56,.6); }
+  #release h1 em { font-style: normal; color: var(--lime); }
+  #release p { margin: 6px 0 0; font-size: 25px; line-height: 1.4; font-weight: 500; color: #eadcff; }
+  #release p b { color: #fff; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="art glow" id="banner">
+  <div class="copy">
+    <span class="lockup"><img src="../assets/app-icon.png" alt=""><span>CrockyPass</span></span>
+    <h1>Your passwords,<br>guarded by Croc Star.</h1>
+    <p>The local, encrypted password manager for Windows. No cloud, no account, no internet.</p>
+    <div class="chips"><span class="chip">Secure</span><span class="chip">Invisible</span><span class="chip">Hard to get</span></div>
+  </div>
+  <img class="croc" src="../assets/croc.svg" alt="">
+</div>
+
+<div class="art glow" id="social">
+  <div class="copy">
+    <span class="lockup"><img src="../assets/app-icon.png" alt=""><span>CrockyPass</span></span>
+    <h1>Your passwords,<br>guarded by<br>Croc Star.</h1>
+    <p>The local, encrypted password manager for Windows. No cloud, no account, no internet.</p>
+  </div>
+  <img class="croc" src="../assets/croc.svg" alt="">
+</div>
+
+<div class="art" id="release">
+  <i class="light d"></i><i class="light a"></i><i class="light b"></i><i class="light c"></i>
+  <i class="floor"></i>
+  <img class="star" src="../assets/break-it.svg" alt="">
+  <div class="copy">
+    <span class="lockup"><img src="../assets/app-icon.png" alt=""><span>CrockyPass</span></span>
+    <span class="ver">v1.1.0</span>
+    <h1>it's <em>here!!</em></h1>
+    <p>Now with <b>Eggers</b>, the <b>Crockstar Assistant</b><br>and a brand-new <b>Settings</b> screen.</p>
+  </div>
+</div>
+
+<script>
+  const id = new URLSearchParams(location.search).get('art') || 'banner';
+  document.getElementById(id).classList.add('on');
+</script>
+</body>
+</html>
